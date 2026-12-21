@@ -74,6 +74,7 @@ export function CvPreviewModal({ open, onClose }: CvPreviewModalProps) {
           <iframe
             src={CV_PDF_URL}
             title="Akshay Babasaheb Tawale CV (December 2026)"
+            tabIndex={-1}
             className="h-full w-full border-0"
           />
           <noscript>
