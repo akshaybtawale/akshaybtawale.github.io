@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
   pages: write
   id-token: write
 
@@ -32,7 +33,108 @@ jobs:
           cache: 'npm'
 
       - name: Fetch latest OpenAlex metrics & check ORCID for uncurated works
+        env:
+          ORCID_PENDING_OUT: ${{ runner.temp }}/pending-orcid-works.json
         run: node scripts/sync-orcid.mjs
+
+      - name: Notify via GitHub issue for new ORCID works
+        uses: actions/github-script@v8
+        env:
+          ORCID_PENDING_PATH: ${{ runner.temp }}/pending-orcid-works.json
+        with:
+          script: |
+            const fs = require('node:fs');
+            const pendingPath = process.env.ORCID_PENDING_PATH;
+            if (!pendingPath || !fs.existsSync(pendingPath)) {
+              console.log('No pending ORCID report file found.');
+              return;
+            }
+            const pending = JSON.parse(fs.readFileSync(pendingPath, 'utf8'));
+            if (!Array.isArray(pending) || pending.length === 0) {
+              console.log('No uncurated ORCID works detected.');
+              return;
+            }
+
+            const { owner, repo } = context.repo;
+            const label = 'orcid-review';
+
+            try {
+              await github.rest.issues.createLabel({
+                owner,
+                repo,
+                name: label,
+                color: '1F4E3D',
+                description: 'New ORCID works pending manual review for portfolio.ts',
+              });
+            } catch (err) {
+              if (err.status !== 422) {
+                console.warn('Could not create label:', err.message);
+              }
+            }
+
+            const existingIssues = await github.paginate(
+              github.rest.issues.listForRepo,
+              { owner, repo, labels: label, state: 'all', per_page: 100 }
+            );
+            const seenKeys = new Set();
+            for (const issue of existingIssues) {
+              const body = issue.body ?? '';
+              for (const m of body.matchAll(/<!--\s*orcid-work:([^\s>]+)\s*-->/g)) {
+                seenKeys.add(m[1]);
+              }
+            }
+
+            const cleanInline = (val, maxLen = 180) =>
+              String(val ?? '')
+                .replace(/[\r\n]+/g, ' ')
+                .trim()
+                .slice(0, maxLen);
+
+            let created = 0;
+            for (const work of pending) {
+              const safeKey = String(work.key ?? '')
+                .replace(/[\s>]+/g, '-')
+                .replace(/--+/g, '-')
+                .replace(/^-|-$/g, '');
+              if (!safeKey || seenKeys.has(safeKey)) continue;
+
+              const titleText = cleanInline(work.title, 150) || 'Untitled work';
+              const issueTitle = `New ORCID work to review: ${titleText}`;
+
+              const details = [];
+              if (work.year) details.push(`- **Year:** ${cleanInline(work.year, 10)}`);
+              if (work.journal) details.push(`- **Venue:** ${cleanInline(work.journal, 140)}`);
+              if (work.type) details.push(`- **Type:** ${cleanInline(work.type, 60)}`);
+              if (work.doi) details.push(`- **DOI:** \`${cleanInline(work.doi, 120)}\``);
+              if (work.url && /^https?:\/\//i.test(work.url)) {
+                details.push(`- **Link:** ${cleanInline(work.url, 240)}`);
+              }
+
+              const body = [
+                'A work on your ORCID profile is not currently listed in `src/data/portfolio.ts`:',
+                '',
+                `### ${cleanInline(work.title, 300)}`,
+                '',
+                ...details,
+                '',
+                '#### Next steps',
+                '- **Preprint published or manuscript accepted?** Update the existing entry in `src/data/portfolio.ts` (`category`, `statusLabel`, `venue`, `volumePages`, `doi`, and `bibtex`).',
+                '- **Brand-new paper?** Copy an existing entry in `src/data/portfolio.ts` and fill in its details.',
+                '- **Not meant for your profile?** Simply close this issue — future weekly runs will not open another issue for this item.',
+                '',
+                `<!-- orcid-work:${safeKey} -->`,
+              ].join('\n');
+
+              await github.rest.issues.create({
+                owner,
+                repo,
+                title: issueTitle,
+                body,
+                labels: [label],
+              });
+              created += 1;
+            }
+            console.log(`Opened ${created} new ORCID review issue(s).`);
 
       - name: Commit updated metrics if changed
         id: check

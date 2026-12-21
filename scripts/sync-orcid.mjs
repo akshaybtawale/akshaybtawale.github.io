@@ -17,14 +17,31 @@ function normalizeDoi(raw) {
     .replace(/\/+$/, '');
 }
 
-function readCuratedDois() {
+function normalizeTitle(raw) {
+  if (!raw) return '';
+  return String(raw)
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function readCuratedPublications() {
   const src = fs.readFileSync(PORTFOLIO_PATH, 'utf8');
-  const set = new Set();
+  const dois = new Set();
   for (const match of src.matchAll(/doi:\s*['"]([^'"]+)['"]/g)) {
     const key = normalizeDoi(match[1]);
-    if (key) set.add(key);
+    if (key) dois.add(key);
   }
-  return set;
+  const titles = new Set();
+  const pubBlock = src.match(/export const publications:[\s\S]*?\n\];/);
+  if (pubBlock) {
+    for (const match of pubBlock[0].matchAll(/title:\s*\n?\s*['"]([^'"]+)['"]/g)) {
+      const key = normalizeTitle(match[1]);
+      if (key) titles.add(key);
+    }
+  }
+  return { dois, titles };
 }
 
 function snapshotWithoutTimestamp(snap) {
@@ -52,7 +69,7 @@ async function fetchJson(url, headers = {}) {
 
 async function main() {
   const existing = JSON.parse(fs.readFileSync(OUT_PATH, 'utf8'));
-  const curatedDois = readCuratedDois();
+  const { dois: curatedDois, titles: curatedTitles } = readCuratedPublications();
   const polite = `mailto=${encodeURIComponent(CONTACT_EMAIL)}`;
 
   const next = {
@@ -98,33 +115,77 @@ async function main() {
   }
 
   // Log any newly discovered ORCID works for manual review (never auto-published)
+  const uncurated = [];
   try {
     const orcidData = await fetchJson(
       `https://pub.orcid.org/v3.0/${ORCID_ID}/works`,
       { Accept: 'application/json' }
     );
-    const uncurated = [];
     for (const group of orcidData?.group ?? []) {
-      const summary = group['work-summary']?.[0];
-      const title = summary?.title?.title?.value?.trim();
+      const summaries = group['work-summary'] ?? [];
+      const primary = summaries[0];
+      const title = primary?.title?.title?.value?.trim();
       if (!title) continue;
-      const doiEntry = summary?.['external-ids']?.['external-id']?.find(
-        (id) => id['external-id-type']?.toLowerCase() === 'doi'
-      );
-      const doiKey = normalizeDoi(doiEntry?.['external-id-value']);
-      if (doiKey && curatedDois.has(doiKey)) continue;
-      uncurated.push({ title, doi: doiKey || 'no-doi' });
+
+      const groupDois = [];
+      for (const summary of summaries) {
+        for (const id of summary?.['external-ids']?.['external-id'] ?? []) {
+          if (id['external-id-type']?.toLowerCase() === 'doi') {
+            const normalized = normalizeDoi(id['external-id-value']);
+            if (normalized && !groupDois.includes(normalized)) {
+              groupDois.push(normalized);
+            }
+          }
+        }
+      }
+
+      if (groupDois.some((d) => curatedDois.has(d))) continue;
+      if (groupDois.length === 0 && curatedTitles.has(normalizeTitle(title))) {
+        continue;
+      }
+
+      const doiKey = groupDois[0] ?? null;
+      const putCode = primary?.['put-code'];
+      const key = (doiKey || `orcid:${putCode ?? normalizeTitle(title)}`)
+        .replace(/[\s>]+/g, '-')
+        .replace(/--+/g, '-')
+        .replace(/^-|-$/g, '');
+      const rawUrl = primary?.url?.value?.trim();
+      const safeUrl =
+        doiKey
+          ? `https://doi.org/${doiKey}`
+          : rawUrl && /^https?:\/\//i.test(rawUrl)
+            ? rawUrl
+            : null;
+
+      uncurated.push({
+        key,
+        title,
+        doi: doiKey,
+        url: safeUrl,
+        year: primary?.['publication-date']?.year?.value ?? null,
+        journal: primary?.['journal-title']?.value?.trim() ?? null,
+        type: primary?.type ?? null,
+      });
     }
     if (uncurated.length > 0) {
       console.log(
         `New ORCID works pending manual review in src/data/portfolio.ts (${uncurated.length}):`
       );
       for (const item of uncurated) {
-        console.log(`  - ${item.title} (${item.doi})`);
+        console.log(`  - ${item.title} (${item.doi ?? 'no-doi'})`);
       }
     }
   } catch (err) {
     console.warn('ORCID works check skipped:', err.message);
+  }
+
+  if (process.env.ORCID_PENDING_OUT) {
+    fs.writeFileSync(
+      process.env.ORCID_PENDING_OUT,
+      JSON.stringify(uncurated, null, 2) + '\n',
+      'utf8'
+    );
   }
 
   // Compare snapshot contents WITHOUT updatedAt so no-op runs don't trigger commits
