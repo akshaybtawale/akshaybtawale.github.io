@@ -23,7 +23,7 @@ export function ResearchThemes({ onJumpToPublications }: ResearchThemesProps) {
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold tracking-wider text-wheat dark:text-wheat-light">
-            02. Research Themes
+            Research Themes
           </p>
           <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-ink dark:text-ivory sm:text-[2.125rem]">
             Three pillars of cereal root and crop biology
@@ -34,7 +34,7 @@ export function ResearchThemes({ onJumpToPublications }: ResearchThemesProps) {
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 items-start gap-6 md:grid-cols-3">
           {researchThemes.map((theme) => {
             const isOpen = expandedId === theme.id;
             return (

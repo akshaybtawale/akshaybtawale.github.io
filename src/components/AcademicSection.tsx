@@ -58,7 +58,7 @@ export function AcademicSection() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
               <p className="text-xs font-semibold tracking-wider text-wheat dark:text-wheat-light">
-                04. Academic Trajectory
+                Academic Trajectory
               </p>
               <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-ink dark:text-ivory sm:text-[2.125rem]">
                 Education &amp; Research Experience
@@ -182,7 +182,7 @@ export function AcademicSection() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
               <p className="text-xs font-semibold tracking-wider text-wheat dark:text-wheat-light">
-                05. Conferences &amp; Talks
+                Conferences &amp; Talks
               </p>
               <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-ink dark:text-ivory sm:text-[2.125rem]">
                 Symposia &amp; presentations
@@ -285,7 +285,7 @@ export function AcademicSection() {
             {/* Honors & Fellowships */}
             <div>
               <p className="text-xs font-semibold tracking-wider text-wheat dark:text-wheat-light">
-                06. Honors &amp; Fellowships
+                Honors &amp; Fellowships
               </p>
               <h2 className="mt-2 font-serif text-2xl font-medium tracking-tight text-ink dark:text-ivory sm:text-3xl">
                 Awards &amp; recognition
@@ -315,7 +315,7 @@ export function AcademicSection() {
             {/* Outreach & Academic Service */}
             <div>
               <p className="text-xs font-semibold tracking-wider text-wheat dark:text-wheat-light">
-                07. Outreach &amp; Service
+                Outreach &amp; Service
               </p>
               <h2 className="mt-2 font-serif text-2xl font-medium tracking-tight text-ink dark:text-ivory sm:text-3xl">
                 Science communication
@@ -352,7 +352,7 @@ export function AcademicSection() {
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-wider text-wheat dark:text-wheat-light">
-              08. Technical Toolkit
+              Technical Toolkit
             </p>
             <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-ink dark:text-ivory sm:text-[2.125rem]">
               Methods, software &amp; experimental workflows

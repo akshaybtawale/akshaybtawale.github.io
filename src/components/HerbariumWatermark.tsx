@@ -8,7 +8,7 @@ export function HerbariumWatermark() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute top-1/2 -right-28 hidden h-[520px] w-[320px] -translate-y-1/2 overflow-visible opacity-[0.2] dark:opacity-[0.16] sm:block lg:-right-40 lg:h-[560px] lg:w-[360px] xl:-right-40"
+      className="pointer-events-none absolute top-1/2 -right-28 hidden h-[520px] w-[320px] -translate-y-1/2 overflow-visible opacity-[0.4] dark:opacity-[0.36] sm:block lg:-right-40 lg:h-[560px] lg:w-[360px] xl:-right-40"
     >
       <svg
         viewBox="0 0 360 540"
@@ -38,14 +38,14 @@ export function HerbariumWatermark() {
           {/* Main stem curving upward toward spike */}
           <path
             d="M214 282 C214 226 218 168 232 108"
-            strokeWidth="1.5"
+            strokeWidth="1.95"
             pathLength={1}
             className="herbarium-stroke"
           />
           {/* Secondary slender tiller */}
           <path
             d="M209 282 C192 232 174 176 168 126"
-            strokeWidth="1.1"
+            strokeWidth="1.45"
             pathLength={1}
             className="herbarium-stroke herbarium-stroke-delay-1"
           />
@@ -113,9 +113,9 @@ export function HerbariumWatermark() {
           {/* Below-ground buried seed (caryopsis) resting beneath the soil line */}
           <path
             d="M212 292 C202 292 197 301 200 309 C203 316 213 318 220 314 C226 309 227 298 221 293 C218 291 215 292 212 292 Z"
-            strokeWidth="1.25"
+            strokeWidth="1.55"
             fill="currentColor"
-            fillOpacity="0.16"
+            fillOpacity="0.22"
             pathLength={1}
             className="herbarium-stroke herbarium-stroke-delay-1"
           />
@@ -171,8 +171,8 @@ export function HerbariumWatermark() {
           {/* Fine secondary lateral branches */}
           <path
             d="M168 318 C144 328 124 342 108 358 M142 350 C118 364 100 384 86 404 M176 368 C156 382 140 400 128 420 M162 414 C144 430 130 450 122 472 M258 316 C280 328 300 344 316 362 M282 348 C306 362 324 382 338 402 M250 366 C268 382 284 402 296 424 M264 410 C282 426 296 446 304 468 M204 378 C186 392 174 410 166 432 M224 386 C242 400 254 418 262 440 M196 438 C180 452 170 470 164 488 M232 446 C246 460 256 476 262 496"
-            strokeWidth="0.65"
-            opacity="0.72"
+            strokeWidth="0.95"
+            opacity="0.88"
             pathLength={1}
             className="herbarium-stroke herbarium-stroke-delay-3"
           />

@@ -69,7 +69,11 @@ export default function App() {
 
   return (
     <div className="soil-depth-canvas min-h-screen text-ink transition-colors duration-200 dark:text-ivory">
-      <Navbar isDark={isDark} onToggleTheme={handleToggleTheme} />
+      <Navbar
+        isDark={isDark}
+        onToggleTheme={handleToggleTheme}
+        onOpenCvPreview={() => setCvModalOpen(true)}
+      />
 
       <main>
         <Hero onOpenCvPreview={() => setCvModalOpen(true)} />

@@ -15,7 +15,7 @@ export function AboutSection({ metrics }: AboutSectionProps) {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
             <p className="text-xs font-semibold tracking-wider text-wheat dark:text-wheat-light">
-              01. About
+              About
             </p>
             <h2 className="mt-2 font-serif text-3xl font-medium leading-tight tracking-tight text-ink dark:text-ivory sm:text-[2.125rem]">
               Bridging root anatomy and quantitative genetics.

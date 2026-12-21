@@ -98,7 +98,7 @@ export interface ToolkitCategory {
   items: string[];
 }
 
-export type LabPhotoCategory = 'lab' | 'field' | 'outreach';
+export type LabPhotoCategory = 'lab' | 'field';
 
 export interface LabPhotoItem {
   id: string;
@@ -408,9 +408,6 @@ export const researchExperience: ExperienceItem[] = [
     location: 'India',
     summary:
       'Performed Golden Gate cloning workflows in Bacillus subtilis for an international undergraduate synthetic biology project.',
-    groupPhotoUrl: `${import.meta.env.BASE_URL}assets/aistudio/igem_99a0e710.webp`,
-    groupPhotoCaption:
-      'iGEM 2021 Synthetic Biology Team idea discussion, IISER Tirupati (Oct 2021).',
   },
 ];
 
@@ -572,7 +569,7 @@ export const toolkitCategories: ToolkitCategory[] = [
 ];
 
 export const labPhotoBunch: LabPhotoItem[] = [
-  // Column 1 (landscape + portrait + wide + portrait)
+  // Column 1 (landscape + portrait)
   {
     id: 'root-washing-station',
     url: `${import.meta.env.BASE_URL}assets/aistudio/IMG_2030_00fb0b79.webp`,
@@ -595,6 +592,8 @@ export const labPhotoBunch: LabPhotoItem[] = [
     aspect: 'portrait',
     objectPosition: 'top',
   },
+
+  // Column 2 (wide + portrait)
   {
     id: 'wheat-trial-panorama',
     url: `${import.meta.env.BASE_URL}assets/aistudio/IMG_1150_d8076d91_web.webp`,
@@ -604,30 +603,6 @@ export const labPhotoBunch: LabPhotoItem[] = [
     caption:
       'Standing with a shovel among labeled wheat trial plots during field sampling.',
     aspect: 'wide',
-    objectPosition: 'center',
-  },
-  {
-    id: 'wheat-grow-lights',
-    url: `${import.meta.env.BASE_URL}assets/aistudio/IMG_20231009_123454_fd11bc11.webp`,
-    category: 'lab',
-    categoryLabel: 'Greenhouse',
-    title: 'Under the grow lights',
-    caption:
-      'Checking developing wheat plants during greenhouse growth and phenotyping trials.',
-    aspect: 'portrait',
-    objectPosition: 'upper',
-  },
-
-  // Column 2 (landscape + portrait + landscape + wide)
-  {
-    id: 'ipk-open-door-outreach',
-    url: `${import.meta.env.BASE_URL}assets/aistudio/IMG_4670_f1de2233.webp`,
-    category: 'outreach',
-    categoryLabel: 'Outreach',
-    title: 'Open-Door Day & cultural stall',
-    caption:
-      'Volunteering with colleagues and community members at the outdoor cultural and science outreach stall.',
-    aspect: 'landscape',
     objectPosition: 'center',
   },
   {
@@ -641,6 +616,8 @@ export const labPhotoBunch: LabPhotoItem[] = [
     aspect: 'portrait',
     objectPosition: 'top',
   },
+
+  // Column 3 (landscape + portrait)
   {
     id: 'greenhouse-wheat-grid',
     url: `${import.meta.env.BASE_URL}assets/aistudio/IMG20250807132525_d03640e4.webp`,
@@ -653,6 +630,19 @@ export const labPhotoBunch: LabPhotoItem[] = [
     objectPosition: 'center',
   },
   {
+    id: 'root-length-check',
+    url: `${import.meta.env.BASE_URL}assets/aistudio/IMG_0436_7614b62d.webp`,
+    category: 'lab',
+    categoryLabel: 'Greenhouse',
+    title: 'Measuring root length',
+    caption:
+      'Comparing root elongation on a freshly rinsed cereal specimen in the greenhouse.',
+    aspect: 'portrait',
+    objectPosition: 'top',
+  },
+
+  // Column 4 (landscape + landscape)
+  {
     id: 'wet-lab-bench',
     url: `${import.meta.env.BASE_URL}assets/aistudio/IMG-20231016-WA0014_4c45ff29.webp`,
     category: 'lab',
@@ -664,54 +654,6 @@ export const labPhotoBunch: LabPhotoItem[] = [
     objectPosition: 'center',
   },
   {
-    id: 'heritage-excursion',
-    url: `${import.meta.env.BASE_URL}assets/aistudio/IMG-20240711-WA0017_0cb3f41c.webp`,
-    category: 'outreach',
-    categoryLabel: 'Team',
-    title: 'Team heritage excursion',
-    caption:
-      'Group outing among carved sandstone temple pillars away from the lab.',
-    aspect: 'wide',
-    objectPosition: 'center',
-  },
-
-  // Column 3 (portrait + landscape + portrait)
-  {
-    id: 'root-length-check',
-    url: `${import.meta.env.BASE_URL}assets/aistudio/IMG_0436_7614b62d.webp`,
-    category: 'lab',
-    categoryLabel: 'Greenhouse',
-    title: 'Measuring root length',
-    caption:
-      'Comparing root elongation on a freshly rinsed cereal specimen in the greenhouse.',
-    aspect: 'portrait',
-    objectPosition: 'top',
-  },
-  {
-    id: 'field-harvest-break',
-    url: `${import.meta.env.BASE_URL}assets/aistudio/IMG_3266_1__934cc2cf.webp`,
-    category: 'field',
-    categoryLabel: 'Fieldwork',
-    title: 'Field harvest team break',
-    caption:
-      'A quick coffee pause with colleagues and sampling baskets beside the field plots.',
-    aspect: 'landscape',
-    objectPosition: 'center',
-  },
-  {
-    id: 'greenhouse-pot-trials',
-    url: `${import.meta.env.BASE_URL}assets/aistudio/IMG_2646_687394b6.webp`,
-    category: 'lab',
-    categoryLabel: 'Greenhouse',
-    title: 'Staked wheat pot trials',
-    caption:
-      'Monitoring individual wheat genotypes grown in staked greenhouse pots.',
-    aspect: 'portrait',
-    objectPosition: 'upper',
-  },
-
-  // Column 4 (landscape + portrait + landscape + landscape)
-  {
     id: 'field-sampling-overview',
     url: `${import.meta.env.BASE_URL}assets/aistudio/IMG20250519085748_edc6bd07.webp`,
     category: 'field',
@@ -721,39 +663,6 @@ export const labPhotoBunch: LabPhotoItem[] = [
       'Harvest bags lined along the experimental wheat plots with team members working down the row.',
     aspect: 'landscape',
     objectPosition: 'center',
-  },
-  {
-    id: 'team-outing-stamps',
-    url: `${import.meta.env.BASE_URL}assets/aistudio/IMG_6277__1__2b73d158.webp`,
-    category: 'outreach',
-    categoryLabel: 'Team',
-    title: 'Group outing circle',
-    caption:
-      'Stamped forearms gathered together during an outdoor team excursion.',
-    aspect: 'portrait',
-    objectPosition: 'center',
-  },
-  {
-    id: 'holi-celebration',
-    url: `${import.meta.env.BASE_URL}assets/aistudio/IMG-20250510-WA0005_38bf01da.webp`,
-    category: 'outreach',
-    categoryLabel: 'Team',
-    title: 'Holi celebration',
-    caption:
-      'Celebrating Holi outdoors with colleagues after a colorful evening gathering.',
-    aspect: 'landscape',
-    objectPosition: 'center',
-  },
-  {
-    id: 'institute-group-excursion',
-    url: `${import.meta.env.BASE_URL}assets/aistudio/IMG_4110_847336d4.webp`,
-    category: 'outreach',
-    categoryLabel: 'Team',
-    title: 'Colleagues on campus',
-    caption:
-      'A group snapshot with colleagues outside the institute grounds.',
-    aspect: 'landscape',
-    objectPosition: 'upper',
   },
 ];
 

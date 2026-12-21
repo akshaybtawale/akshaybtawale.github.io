@@ -101,7 +101,7 @@ export function PublicationsSection({
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="text-xs font-semibold tracking-wider text-wheat dark:text-wheat-light">
-              03. Publications
+              Publications
             </p>
             <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-ink dark:text-ivory sm:text-[2.125rem]">
               Publications &amp; Preprints

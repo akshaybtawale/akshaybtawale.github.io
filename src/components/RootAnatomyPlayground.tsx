@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import {
+  ChevronDown,
   ExternalLink,
   MoveHorizontal,
   RotateCcw,
@@ -777,6 +778,7 @@ export function RootAnatomyPlayground() {
     null
   );
   const [activeLayerId, setActiveLayerId] = useState<LayerId>('metaxylem');
+  const [mobileExpanded, setMobileExpanded] = useState(false);
 
   const svgRef = useRef<SVGSVGElement | null>(null);
 
@@ -874,15 +876,44 @@ export function RootAnatomyPlayground() {
               Raw vs. Size-Corrected Microscope Plate
             </h2>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-ink-muted dark:text-ivory-muted">
+          <p className="hidden max-w-md text-sm leading-relaxed text-ink-muted dark:text-ivory-muted md:block">
             {viewerMode === 'curtain'
               ? 'Slide across nodes N1–N4 to locate each whorl on the crown schematic and drag the divider between raw and size-corrected traits.'
               : 'Hover across the plate—or pick any tissue layer below—to inspect anatomical structure under the optical loupe.'}
           </p>
         </div>
 
+        {/* Mobile Compact Summary + Expand Toggle */}
+        <div className="mt-5 rounded-xl border border-linen bg-white/70 p-4 dark:border-botanical-800 dark:bg-botanical-900/50 md:hidden">
+          <p className="text-sm leading-relaxed text-ink-muted dark:text-ivory-muted">
+            Interactive crown schematic, split-curtain comparator, and optical
+            loupe illustrating how wheat nodal root anatomy shifts from basal
+            (N1) to apical (N4) whorls before and after size correction.
+          </p>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => setMobileExpanded((prev) => !prev)}
+              aria-expanded={mobileExpanded}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-forest/35 bg-white px-3 py-1.5 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-forest/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest dark:border-wheat-light/35 dark:bg-botanical-900 dark:text-wheat-light dark:hover:border-wheat-light dark:focus-visible:outline-wheat-light"
+            >
+              {mobileExpanded ? 'Hide interactive plate' : 'Open interactive plate'}
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                  mobileExpanded ? 'rotate-180' : ''
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+            <span className="text-[11px] italic text-ink-muted/85 dark:text-ivory-muted/80">
+              Best viewed on desktop
+            </span>
+          </div>
+        </div>
+
+        <div className={mobileExpanded ? 'block' : 'hidden md:block'}>
         {/* Shared Controls: Node N1-N4 & Viewer Mode Switch */}
-        <div className="mt-8 rounded-2xl border border-linen bg-white/85 p-4 backdrop-blur-[2px] dark:border-botanical-700 dark:bg-botanical-900/90 sm:px-6 sm:py-5">
+        <div className="mt-6 rounded-2xl border border-linen bg-white/85 p-4 backdrop-blur-[2px] dark:border-botanical-700 dark:bg-botanical-900/90 md:mt-8 sm:px-6 sm:py-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3">
               <label
@@ -1396,6 +1427,7 @@ export function RootAnatomyPlayground() {
               Directional schematic · 2 cm from crown · exact values omitted
             </span>
           </div>
+        </div>
         </div>
       </div>
     </section>

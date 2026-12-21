@@ -38,7 +38,7 @@ export function Footer({
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:items-start">
           <div className="space-y-5 md:col-span-7">
             <p className="text-xs font-semibold tracking-wider text-wheat-light">
-              09. Contact
+              Contact
             </p>
             <h2 className="font-serif text-3xl font-medium leading-tight text-white sm:text-4xl">
               Open to postdoctoral opportunities &amp; research collaborations.

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 
 interface PipelineStep {
   id: string;
@@ -104,6 +104,7 @@ function StepIcon({ id }: { id: string }) {
 
 export function PhenotypingStrip() {
   const [activeId, setActiveId] = useState<string>('excision');
+  const [mobileExpanded, setMobileExpanded] = useState(false);
   const activeStep =
     pipelineSteps.find((step) => step.id === activeId) ?? pipelineSteps[0];
 
@@ -122,13 +123,42 @@ export function PhenotypingStrip() {
               High-Throughput Root Anatomy Pipeline
             </h2>
           </div>
-          <p className="text-xs text-ink-muted dark:text-ivory-muted">
+          <p className="hidden text-xs text-ink-muted dark:text-ivory-muted md:block">
             Select a stage to inspect sampling &amp; analytical focus.
           </p>
         </div>
 
+        {/* Mobile Compact Summary + Expand Toggle */}
+        <div className="mt-5 rounded-xl border border-linen bg-white/70 p-4 dark:border-botanical-800 dark:bg-botanical-900/50 md:hidden">
+          <p className="text-sm leading-relaxed text-ink-muted dark:text-ivory-muted">
+            Four stages from wheat growth across 190 genotypes to N1–N4 root
+            excision, ~4,200 UV cross-sections, and size-corrected allometric
+            analysis.
+          </p>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => setMobileExpanded((prev) => !prev)}
+              aria-expanded={mobileExpanded}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-forest/35 bg-white px-3 py-1.5 text-xs font-medium text-forest transition-colors hover:border-forest hover:bg-forest/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest dark:border-wheat-light/35 dark:bg-botanical-900 dark:text-wheat-light dark:hover:border-wheat-light dark:focus-visible:outline-wheat-light"
+            >
+              {mobileExpanded ? 'Hide 4-step workflow' : 'Explore 4-step workflow'}
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                  mobileExpanded ? 'rotate-180' : ''
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+            <span className="text-[11px] italic text-ink-muted/85 dark:text-ivory-muted/80">
+              Best viewed on desktop
+            </span>
+          </div>
+        </div>
+
+        <div className={mobileExpanded ? 'block' : 'hidden md:block'}>
         {/* 4-Step Minimal Horizontal Strip */}
-        <div className="mt-8 grid grid-cols-1 gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] md:items-stretch md:gap-2">
+        <div className="mt-6 grid grid-cols-1 gap-3 md:mt-8 md:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr] md:items-stretch md:gap-2">
           {pipelineSteps.map((step, index) => {
             const isActive = step.id === activeId;
             return (
@@ -205,6 +235,7 @@ export function PhenotypingStrip() {
           <span className="shrink-0 font-mono text-[11px] text-ink-muted dark:text-ivory-muted">
             {activeStep.outputLabel}
           </span>
+        </div>
         </div>
       </div>
     </section>

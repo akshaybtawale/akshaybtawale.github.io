@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AT">
+  <rect width="64" height="64" rx="14" fill="#1F4E3D" />
+  <rect x="4" y="4" width="56" height="56" rx="10" fill="none" stroke="#E2B85E" stroke-opacity="0.45" stroke-width="1.5" />
+  <text
+    x="32"
+    y="42"
+    text-anchor="middle"
+    font-family="Georgia, Cambria, serif"
+    font-size="29"
+    font-weight="600"
+    letter-spacing="-0.03em"
+    fill="#FAF9F5"
+  >AT</text>
+</svg>

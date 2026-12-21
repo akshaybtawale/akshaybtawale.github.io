@@ -20,7 +20,6 @@ const FILTER_OPTIONS: { id: FilterOption; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'lab', label: 'Lab & Greenhouse' },
   { id: 'field', label: 'Fieldwork' },
-  { id: 'outreach', label: 'Team & Events' },
 ];
 
 const ASPECT_CLASSES: Record<LabPhotoItem['aspect'], string> = {
@@ -64,7 +63,6 @@ export function LabPhotoBunch({ photos }: LabPhotoBunchProps) {
       all: photos.length,
       lab: 0,
       field: 0,
-      outreach: 0,
     };
     for (const p of photos) {
       map[p.category] += 1;
@@ -117,11 +115,11 @@ export function LabPhotoBunch({ photos }: LabPhotoBunchProps) {
             Behind the Research
           </p>
           <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-ink dark:text-ivory sm:text-[2.125rem]">
-            Lab, field &amp; team snapshots
+            Lab, greenhouse &amp; field snapshots
           </h2>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted dark:text-ivory-muted">
-            Candid moments from greenhouse trials, root excavations, bench work,
-            and community outreach. Click any print to view full size.
+            Candid moments from greenhouse trials, root excavations, and bench
+            work. Click any print to view full size.
           </p>
         </div>
 
