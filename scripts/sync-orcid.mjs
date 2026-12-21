@@ -36,8 +36,11 @@ function readCuratedPublications() {
   const titles = new Set();
   const pubBlock = src.match(/export const publications:[\s\S]*?\n\];/);
   if (pubBlock) {
-    for (const match of pubBlock[0].matchAll(/title:\s*\n?\s*['"]([^'"]+)['"]/g)) {
-      const key = normalizeTitle(match[1]);
+    for (const match of pubBlock[0].matchAll(
+      /title:\s*\n?\s*(?:'((?:\\.|[^'\\])*)'|"((?:\\.|[^"\\])*)")/g
+    )) {
+      const raw = (match[1] ?? match[2] ?? '').replace(/\\(['"])/g, '$1');
+      const key = normalizeTitle(raw);
       if (key) titles.add(key);
     }
   }
@@ -130,7 +133,10 @@ async function main() {
       const groupDois = [];
       for (const summary of summaries) {
         for (const id of summary?.['external-ids']?.['external-id'] ?? []) {
-          if (id['external-id-type']?.toLowerCase() === 'doi') {
+          if (
+            id['external-id-type']?.toLowerCase() === 'doi' &&
+            (id['external-id-relationship'] ?? 'self').toLowerCase() === 'self'
+          ) {
             const normalized = normalizeDoi(id['external-id-value']);
             if (normalized && !groupDois.includes(normalized)) {
               groupDois.push(normalized);

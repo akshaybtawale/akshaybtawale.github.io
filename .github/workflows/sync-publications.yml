@@ -38,6 +38,7 @@ jobs:
         run: node scripts/sync-orcid.mjs
 
       - name: Notify via GitHub issue for new ORCID works
+        continue-on-error: true
         uses: actions/github-script@v8
         env:
           ORCID_PENDING_PATH: ${{ runner.temp }}/pending-orcid-works.json
