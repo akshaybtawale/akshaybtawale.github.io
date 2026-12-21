@@ -1,0 +1,16 @@
+{
+  "source": "OpenAlex",
+  "orcid": "0009-0002-9153-0228",
+  "openalexId": "https://openalex.org/A5135147758",
+  "citedByCount": 8,
+  "hIndex": 2,
+  "i10Index": 0,
+  "worksCount": 4,
+  "updatedAt": "2026-12-21",
+  "citationsByDoi": {
+    "10.1093/aob/mcag155": 5,
+    "10.64898/2026.04.24.720680": 2,
+    "10.64898/2026.08.10.744026": 1,
+    "10.64898/2026.11.16.766962": 0
+  }
+}

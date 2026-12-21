@@ -1,0 +1,136 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: "Fraunces Variable", "Fraunces", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Light Mode Archival Paper & Botanical Palette */
+  --color-alabaster: #FAF9F5;
+  --color-parchment: #F2EFE6;
+  --color-linen: #E4DFD3;
+  --color-ink: #1E2420;
+  --color-ink-muted: #555E58;
+
+  /* Forest Ink Primary Accent */
+  --color-forest: #1F4E3D;
+  --color-forest-light: #2A6450;
+  --color-forest-dark: #15362A;
+  --color-forest-soft: #EBF2EE;
+
+  /* Wheat Gold Secondary Accent */
+  --color-wheat: #B88628;
+  --color-wheat-bright: #C99A3B;
+  --color-wheat-light: #E2B85E;
+  --color-wheat-soft: #F6ECD4;
+
+  /* Dark Mode Deep Botanical Night */
+  --color-botanical-950: #0C1411;
+  --color-botanical-900: #121E19;
+  --color-botanical-850: #172620;
+  --color-botanical-800: #1D3028;
+  --color-botanical-700: #284036;
+  --color-ivory: #F3F1EA;
+  --color-ivory-muted: #B6BFB8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 5rem;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+@keyframes slowOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.root-cortex-orbit {
+  animation: slowOrbit 120s linear infinite;
+  transform-origin: 160px 160px;
+}
+
+/* Subtle vertical soil-depth progression from sunlit canopy to deep subsoil */
+.soil-depth-canvas {
+  background: linear-gradient(
+    180deg,
+    #FAF9F5 0%,
+    #F7F5ED 22%,
+    #F2EFE5 48%,
+    #EAE7DD 74%,
+    #E0E3DB 100%
+  );
+}
+
+.dark .soil-depth-canvas {
+  background: linear-gradient(
+    180deg,
+    #0F1B16 0%,
+    #0D1612 28%,
+    #0B120F 62%,
+    #090E0C 100%
+  );
+}
+
+/* One-shot delicate fountain-pen ink draw for the hero herbarium plate */
+@keyframes herbariumDraw {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.herbarium-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: herbariumDraw 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.herbarium-stroke-delay-1 {
+  animation-delay: 0.28s;
+}
+
+.herbarium-stroke-delay-2 {
+  animation-delay: 0.56s;
+}
+
+.herbarium-stroke-delay-3 {
+  animation-delay: 0.84s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root-cortex-orbit {
+    animation: none;
+  }
+  .herbarium-stroke {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Smooth horizontal scrollbar hiding where needed */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
