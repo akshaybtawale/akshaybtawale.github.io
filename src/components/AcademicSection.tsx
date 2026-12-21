@@ -158,8 +158,10 @@ export function AcademicSection() {
                               }
                               loading="lazy"
                               decoding="async"
+                              draggable={false}
                               className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-[1.03]"
                             />
+                            <div aria-hidden="true" data-image-shield className="absolute inset-0" />
                             <span className="pointer-events-none absolute right-2 bottom-2 inline-flex h-6 w-6 items-center justify-center rounded-md bg-botanical-950/70 text-ivory opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                               <Maximize2 className="h-3 w-3" aria-hidden="true" />
                             </span>
@@ -256,12 +258,14 @@ export function AcademicSection() {
                               alt={photo.caption ?? `${conf.event} photo`}
                               loading="lazy"
                               decoding="async"
+                              draggable={false}
                               className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
                                 photo.objectPosition === 'top'
                                   ? 'object-[50%_20%]'
                                   : 'object-center'
                               }`}
                             />
+                            <div aria-hidden="true" data-image-shield className="absolute inset-0" />
                             {photo.label && conf.photos && conf.photos.length > 1 && (
                               <span className="pointer-events-none absolute bottom-1.5 left-1.5 rounded bg-botanical-950/75 px-1.5 py-0.5 font-mono text-[10px] font-medium text-ivory backdrop-blur-xs">
                                 {photo.label}
@@ -416,12 +420,14 @@ export function AcademicSection() {
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
-            <div className="bg-botanical-950">
+            <div className="relative bg-botanical-950">
               <img
                 src={selectedPhoto.url}
                 alt={selectedPhoto.caption ?? selectedPhoto.title}
+                draggable={false}
                 className="max-h-[70vh] w-full object-contain"
               />
+              <div aria-hidden="true" data-image-shield className="absolute inset-0" />
             </div>
             {selectedPhoto.caption && (
               <p className="border-t border-linen px-5 py-3.5 text-sm text-ink-muted dark:border-botanical-700 dark:text-ivory-muted sm:px-6">

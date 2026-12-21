@@ -136,7 +136,7 @@ export function Hero({ onOpenCvPreview }: HeroProps) {
             <div className="relative w-full max-w-[280px] sm:max-w-[300px] lg:max-w-[310px]">
               <HerbariumWatermark />
               <figure className="relative z-10 w-full overflow-hidden rounded-2xl border border-linen bg-parchment/90 p-2.5 backdrop-blur-[1px] transition-colors duration-200 dark:border-botanical-700 dark:bg-botanical-900/95">
-              <div className="aspect-square w-full overflow-hidden rounded-xl bg-linen/50 dark:bg-botanical-800">
+              <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-linen/50 dark:bg-botanical-800">
                 {imgFailed ? (
                   <div className="flex h-full w-full items-center justify-center bg-parchment text-forest dark:bg-botanical-850 dark:text-wheat-light">
                     <span className="font-serif text-5xl font-medium tracking-tight">
@@ -144,13 +144,17 @@ export function Hero({ onOpenCvPreview }: HeroProps) {
                     </span>
                   </div>
                 ) : (
-                  <img
-                    src={PROFILE_PHOTO_URL}
-                    alt={`Portrait of ${profile.fullName}, PhD Researcher at IPK Gatersleben`}
-                    referrerPolicy="no-referrer"
-                    onError={() => setImgFailed(true)}
-                    className="h-full w-full object-cover object-top"
-                  />
+                  <>
+                    <img
+                      src={PROFILE_PHOTO_URL}
+                      alt={`Portrait of ${profile.fullName}, PhD Researcher at IPK Gatersleben`}
+                      referrerPolicy="no-referrer"
+                      draggable={false}
+                      onError={() => setImgFailed(true)}
+                      className="h-full w-full object-cover object-top"
+                    />
+                    <div aria-hidden="true" data-image-shield className="absolute inset-0" />
+                  </>
                 )}
               </div>
               <figcaption className="flex items-center justify-between gap-3 px-1 pt-2.5 text-xs text-ink-muted dark:text-ivory-muted">

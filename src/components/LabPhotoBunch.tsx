@@ -239,8 +239,10 @@ export function LabPhotoBunch({ photos }: LabPhotoBunchProps) {
                     alt={photo.caption}
                     loading="lazy"
                     decoding="async"
+                    draggable={false}
                     className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] ${objectPos}`}
                   />
+                  <div aria-hidden="true" data-image-shield className="absolute inset-0" />
                   <span className="pointer-events-none absolute right-2 bottom-2 inline-flex h-7 w-7 items-center justify-center rounded-md bg-botanical-950/70 text-ivory opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
                     <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
@@ -310,8 +312,10 @@ export function LabPhotoBunch({ photos }: LabPhotoBunchProps) {
               <img
                 src={activePhoto.url}
                 alt={activePhoto.caption}
+                draggable={false}
                 className="max-h-[68vh] w-full object-contain"
               />
+              <div aria-hidden="true" data-image-shield className="absolute inset-0" />
 
               {filteredPhotos.length > 1 && (
                 <>
@@ -319,7 +323,7 @@ export function LabPhotoBunch({ photos }: LabPhotoBunchProps) {
                     type="button"
                     onClick={showPrev}
                     aria-label="Previous photo"
-                    className="absolute top-1/2 left-3 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-ivory/20 bg-botanical-950/65 text-ivory backdrop-blur-xs transition-colors hover:bg-botanical-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wheat-light"
+                    className="absolute top-1/2 left-3 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-ivory/20 bg-botanical-950/65 text-ivory backdrop-blur-xs transition-colors hover:bg-botanical-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wheat-light"
                   >
                     <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                   </button>
@@ -327,7 +331,7 @@ export function LabPhotoBunch({ photos }: LabPhotoBunchProps) {
                     type="button"
                     onClick={showNext}
                     aria-label="Next photo"
-                    className="absolute top-1/2 right-3 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-ivory/20 bg-botanical-950/65 text-ivory backdrop-blur-xs transition-colors hover:bg-botanical-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wheat-light"
+                    className="absolute top-1/2 right-3 z-10 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-ivory/20 bg-botanical-950/65 text-ivory backdrop-blur-xs transition-colors hover:bg-botanical-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wheat-light"
                   >
                     <ChevronRight className="h-5 w-5" aria-hidden="true" />
                   </button>
