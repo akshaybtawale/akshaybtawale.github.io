@@ -6,7 +6,7 @@ const navLinks = [
   { href: '#about', label: 'About' },
   { href: '#research', label: 'Research' },
   { href: '#publications', label: 'Publications' },
-  { href: '#academic', label: 'Academic' },
+  { href: '#academic', label: 'Timeline' },
   { href: '#contact', label: 'Contact' },
 ];
 

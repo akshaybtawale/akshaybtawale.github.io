@@ -26,76 +26,57 @@ export interface Publication {
   bibtex: string;
 }
 
-export interface ResearchTheme {
-  id: string;
-  index: string;
-  title: string;
-  summary: string;
-  methods: string[];
+export type ProjectFigureKind =
+  | 'anatomy-allometry'
+  | 'thermal-time'
+  | 'root-plasticity'
+  | 'ancestral-spike';
+
+export interface ProjectPaperLink {
+  label: string;
+  href?: string;
+  tag: string;
   filterCategory?: PublicationCategory;
 }
 
-export interface EducationItem {
-  period: string;
-  degree: string;
-  institution: string;
-  hostNote?: string;
-  location: string;
-  grade?: string;
-  thesisLabel: string;
-  thesisTitle: string;
-  supervisors: string;
-}
-
-export interface ExperienceItem {
-  period: string;
-  role: string;
-  group: string;
-  institution: string;
-  location: string;
-  summary: string;
-  groupPhotoUrl?: string;
-  groupPhotoCaption?: string;
-}
-
-export interface HonorItem {
-  year: string;
+export interface ProjectStory {
+  id: string;
+  statusLabel: string;
+  featured: boolean;
   title: string;
-  organization: string;
-  location: string;
-  description: string;
+  question: string;
+  approach: string;
+  finding: string;
+  figureKind: ProjectFigureKind;
+  figureCaption: string;
+  /** Optional real image URL (e.g., licensed preprint figure) to replace the schematic. */
+  figureUrl?: string;
+  figureAlt?: string;
+  figureCredit?: string;
+  paperLinks: ProjectPaperLink[];
+  plateAnchor?: string;
+  note?: string;
 }
 
-export interface ConferencePhoto {
+export type TimelineCategory = 'roles' | 'conferences' | 'honors';
+
+export interface TimelinePhoto {
   url: string;
   label?: string;
   caption?: string;
   objectPosition?: 'top' | 'center';
 }
 
-export interface ConferenceItem {
+export interface TimelineEntry {
+  id: string;
   date: string;
-  event: string;
-  location: string;
-  format: string;
-  title?: string;
-  authors?: string;
-  upcoming?: boolean;
-  photos?: ConferencePhoto[];
-}
-
-export interface OutreachItem {
-  period: string;
-  role: string;
-  organization: string;
-  location: string;
-  description: string;
-}
-
-export interface ToolkitCategory {
+  category: TimelineCategory;
+  kindLabel: string;
   title: string;
-  description: string;
-  items: string[];
+  place: string;
+  detail?: string;
+  upcoming?: boolean;
+  photos?: TimelinePhoto[];
 }
 
 export type LabPhotoCategory = 'lab' | 'field';
@@ -141,48 +122,91 @@ export const profile = {
   },
 };
 
-export const researchThemes: ResearchTheme[] = [
+export const projectStories: ProjectStory[] = [
   {
-    id: 'anatomy-gwas',
-    index: '01',
-    title: 'Root Anatomical Patterning & Genetic Architecture',
-    summary:
-      'Dissecting natural variation in wheat nodal root anatomy across field and greenhouse trials by pairing high-throughput UV autofluorescence imaging with allometric size-correction and association mapping.',
-    methods: [
-      'Rapid Anatomics Tool (RAT)',
-      'SMA / OLS allometry',
-      'FarmCPU & MLMM GWAS',
-      'Candidate gene prioritization',
+    id: 'nodal-allometry',
+    statusLabel: 'PhD project · First author',
+    featured: true,
+    title: 'Nodal root anatomy & allometry',
+    question:
+      'How much anatomical variation across wheat nodal roots is true positional patterning versus a byproduct of root thickness?',
+    approach:
+      'Stain-free UV autofluorescence microscopy of ~4,200 transverse sections (N1–N4) across 190 wheat genotypes using Rapid Anatomics Tool (RAT), SMA size-correction, and GWAS in GAPIT v3.0 (FarmCPU & MLMM).',
+    finding:
+      'Apical whorls (N4) retain smaller stele and metaxylem areas than basal roots (N1) even after controlling for root cross-sectional area, revealing distinct genetic control across whorls for breeding resource-efficient cereals.',
+    figureKind: 'anatomy-allometry',
+    figureCaption: 'Directional schematic · basal N1 vs. apical N4 cross-sections',
+    paperLinks: [
+      {
+        label: 'bioRxiv 2026.11.16.766962',
+        href: 'https://doi.org/10.64898/2026.11.16.766962',
+        tag: 'Preprint',
+      },
     ],
-    filterCategory: 'preprint',
+    plateAnchor: '#anatomy-lab',
   },
   {
-    id: 'dynamics-plasticity',
-    index: '02',
-    title: 'Developmental Dynamics & Phenotypic Plasticity',
-    summary:
-      'Applying thermal-time frameworks and generalized linear mixed-effects models to quantify how distinct cereal root classes coordinate with shoot development and stabilize grain yield.',
-    methods: [
-      'Thermal-time modeling',
-      'GLMMs (glmmTMB / lme4)',
-      'Root class coordination',
-      'Yield stability analysis',
+    id: 'thermal-time-dynamics',
+    statusLabel: 'PhD project · Co-first follow-up',
+    featured: true,
+    title: 'Thermal time & root class dynamics',
+    question:
+      'How does accumulated temperature coordinate the timing and contribution of distinct root classes with shoot growth in temperate cereals?',
+    approach:
+      'Multi-stage field and controlled-environment phenotyping analyzed with thermal-time frameworks and mixed-effects models (glmmTMB, lme4, DHARMa, emmeans).',
+    finding:
+      'Thermal time aligns below- and above-ground developmental pacing across cereal root classes, capturing dynamic shifts in which root classes carry resource uptake as the canopy develops.',
+    figureKind: 'thermal-time',
+    figureCaption: 'Directional schematic · sequential root-class pacing (°Cd)',
+    paperLinks: [
+      {
+        label: 'bioRxiv 2026.04.24.720680',
+        href: 'https://doi.org/10.64898/2026.04.24.720680',
+        tag: 'Preprint',
+      },
+      {
+        label: 'Follow-up manuscript',
+        tag: 'Submitted',
+        filterCategory: 'submitted',
+      },
     ],
-    filterCategory: 'submitted',
   },
   {
-    id: 'functional-genomics',
-    index: '03',
-    title: 'Crop Functional Genomics & Transcriptional Regulation',
-    summary:
-      'Linking morphological traits to transcriptional outputs through bulk RNA-seq pipelines, gene ontology enrichment, and molecular cloning workflows in wheat and plant-microbe systems.',
-    methods: [
-      'Bulk RNA-seq (Galaxy)',
-      'GO enrichment (clusterProfiler)',
-      'Gateway & Golden Gate cloning',
-      'Stereomicroscopic dissection',
+    id: 'plasticity-yield-stability',
+    statusLabel: 'PhD project · Collaborative',
+    featured: true,
+    title: 'Root plasticity & yield stability',
+    question:
+      'When does root phenotypic plasticity stabilize grain yield across environments, rather than merely reflecting stress sensitivity?',
+    approach:
+      'Multi-environment root–shoot trait integration paired with multivariate PCA (FactoMineR) and mixed-effects yield-stability modeling in R.',
+    finding:
+      'Plasticity improves yield stability when directed toward an adaptive integrated phenotype rather than isolated, uncoordinated trait shifts.',
+    figureKind: 'root-plasticity',
+    figureCaption: 'Directional schematic · integrated vs. isolated trait response',
+    paperLinks: [
+      {
+        label: 'bioRxiv 2026.08.10.744026',
+        href: 'https://doi.org/10.64898/2026.08.10.744026',
+        tag: 'Preprint',
+      },
     ],
-    filterCategory: 'peer-reviewed',
+  },
+  {
+    id: 'ancestral-wheat-spike',
+    statusLabel: 'Past project · Master’s thesis',
+    featured: false,
+    title: 'Ancestral wheat allele & spike morphogenesis',
+    question:
+      'How does an ancestral allele alter durum wheat spike architecture and rachis gene expression across development?',
+    approach:
+      'Field phenotyping, stereomicroscopic dissections across four spike stages, custom bulk RNA-seq pipeline on Galaxy, and GO enrichment (clusterProfiler).',
+    finding:
+      'Linked contrasting spike-length phenotypes to stage-specific transcriptional programs in rachis tissue, presented as a poster at Botanik Tagung 2024.',
+    figureKind: 'ancestral-spike',
+    figureCaption: 'Directional schematic · spike dissection stages',
+    paperLinks: [],
+    note: 'Botanik Tagung 2024 poster · Full thesis details in CV PDF',
   },
 ];
 
@@ -338,113 +362,24 @@ export const publications: Publication[] = [
   },
 ];
 
-export const education: EducationItem[] = [
+export const timelineItems: TimelineEntry[] = [
   {
-    period: 'Jan 2025 – Present',
-    degree: 'Doctor of Philosophy (PhD) in Biology',
-    institution: 'Georg-August-Universität Göttingen',
-    hostNote: 'Host Institute: IPK Gatersleben',
-    location: 'Göttingen / Gatersleben, Germany',
-    thesisLabel: 'Dissertation',
-    thesisTitle:
-      'Efficient Anatomical Root Traits for Harvest: Optimizing wheat performance through root anatomical phenotypes for efficient soil resource acquisition',
-    supervisors: 'Prof. Dr. Hannah Schneider · Dr. Dylan H. Jones',
-  },
-  {
-    period: 'Aug 2019 – Jul 2024',
-    degree: 'Integrated BS–MS in Biology',
-    institution: 'Indian Institute of Science Education and Research (IISER) Tirupati',
-    hostNote: 'Thesis conducted at IPK Gatersleben, Germany',
-    location: 'Tirupati, India',
-    grade: 'CGPA 8.2/10 · Thesis 9.0/10',
-    thesisLabel: 'Master’s thesis',
-    thesisTitle:
-      'Phenotype and transcriptome analysis of an ancestral allele’s effect on the durum wheat spike',
-    supervisors: 'Prof. Dr. Thorsten Schnurbusch · Dr. Guy Golan',
-  },
-];
-
-export const researchExperience: ExperienceItem[] = [
-  {
-    period: 'Jan 2025 – Present',
-    role: 'PhD Researcher',
-    group: 'Genetics and Physiology of Root Development Lab',
-    institution: 'IPK Gatersleben',
-    location: 'Germany',
-    summary:
-      'Leading experimental design and genetic dissection of wheat nodal root anatomical variation across field and greenhouse trials.',
-    groupPhotoUrl: `${import.meta.env.BASE_URL}assets/aistudio/Genetics_and_Physiology_of_Root_Development_Lab_0e1afec8.webp`,
-    groupPhotoCaption:
-      'Genetics and Physiology of Root Development Lab, IPK Gatersleben.',
-  },
-  {
-    period: 'Jun 2023 – Dec 2024',
-    role: 'Master’s Thesis Researcher & Research Assistant',
-    group: 'Plant Architecture Lab',
-    institution: 'IPK Gatersleben',
-    location: 'Germany',
-    summary:
-      'Directed field phenotyping, stereomicroscopic dissections across four spike stages, and a custom Galaxy bulk RNA-seq pipeline on durum wheat rachis tissue.',
-    groupPhotoUrl: `${import.meta.env.BASE_URL}assets/aistudio/Plant_Architecture_Lab_e8235e57.webp`,
-    groupPhotoCaption: 'Plant Architecture Lab, IPK Gatersleben.',
-  },
-  {
-    period: 'May 2022 – Apr 2023',
-    role: 'Undergraduate Research Intern',
-    group: 'Plant Functional Genomics Lab (Dr. Eswarayya Ramireddy)',
-    institution: 'IISER Tirupati',
-    location: 'India',
-    summary:
-      'Executed Gateway cloning and candidate virulence-gene knockout workflows in Fusarium oxysporum f.sp. lycopersici (Score: 9.5/10).',
-    groupPhotoUrl: `${import.meta.env.BASE_URL}assets/aistudio/Plant_Functional_Genomics_Lab_7fe1dbc6.webp`,
-    groupPhotoCaption:
-      'Plant Functional Genomics Lab (Dr. Eswarayya Ramireddy), IISER Tirupati.',
-  },
-  {
-    period: 'Oct 2020 – Oct 2021',
-    role: 'Wet Lab Researcher',
-    group: 'iGEM Synthetic Biology Team',
-    institution: 'IISER Tirupati',
-    location: 'India',
-    summary:
-      'Performed Golden Gate cloning workflows in Bacillus subtilis for an international undergraduate synthetic biology project.',
-  },
-];
-
-export const honors: HonorItem[] = [
-  {
-    year: '2021',
-    title: 'Gold Medal — iGEM Competition (Undergraduate Category)',
-    organization: 'iGEM Foundation',
-    location: 'Cambridge, MA, USA',
-    description:
-      'Awarded to the iGEM IISER Tirupati synthetic biology team.',
-  },
-  {
-    year: '2019 – 2024',
-    title: 'INSPIRE Fellowship',
-    organization: 'Department of Science & Technology (DST), Government of India',
-    location: 'New Delhi, India',
-    description:
-      'Five-year national merit-based fellowship supporting undergraduate and master’s training in basic sciences.',
-  },
-];
-
-export const conferences: ConferenceItem[] = [
-  {
+    id: 'isrr-2027',
     date: 'Sep 2027',
-    event: '13th International Symposium of the International Society of Root Research (ISRR)',
-    location: 'Beijing, China',
-    format: 'Planned attendance',
+    category: 'conferences',
+    kindLabel: 'Planned',
+    title: '13th International Symposium of the ISRR',
+    place: 'Beijing, China',
     upcoming: true,
   },
   {
+    id: 'isrd-2026',
     date: 'May 2026',
-    event: '11th International Symposium on Root Development',
-    location: 'Specchiolla, Italy',
-    format: 'Poster presentation',
-    title: 'Wheat nodal roots: anatomy is defined by emergence position on stem',
-    authors: 'Tawale AB, Schierenbeck M, Jones DH, Schneider HM',
+    category: 'conferences',
+    kindLabel: 'Poster',
+    title: '11th International Symposium on Root Development',
+    place: 'Specchiolla, Italy',
+    detail: 'Wheat nodal roots: anatomy is defined by emergence position on stem',
     photos: [
       {
         url: `${import.meta.env.BASE_URL}assets/aistudio/11th_International_Symposium_on_Root_Development_d4613e8d.webp`,
@@ -456,12 +391,13 @@ export const conferences: ConferenceItem[] = [
     ],
   },
   {
+    id: 'maize-2026',
     date: 'Feb 2026',
-    event: '68th Annual Maize Genetics Meeting',
-    location: 'Cologne (Köln), Germany',
-    format: 'Workshop talk & poster',
-    title: 'Wheat nodal root anatomical variations and allometric scaling',
-    authors: 'Tawale AB, Schierenbeck M, Schneider HM',
+    category: 'conferences',
+    kindLabel: 'Talk & poster',
+    title: '68th Annual Maize Genetics Meeting',
+    place: 'Cologne (Köln), Germany',
+    detail: 'Wheat nodal root anatomical variations and allometric scaling',
     photos: [
       {
         url: `${import.meta.env.BASE_URL}assets/aistudio/68th_Annual_Maize_Genetics_Meeting_Workshop_Talk_272534ca.webp`,
@@ -480,13 +416,37 @@ export const conferences: ConferenceItem[] = [
     ],
   },
   {
+    id: 'phd-ipk',
+    date: '2025 – Present',
+    category: 'roles',
+    kindLabel: 'PhD',
+    title: 'PhD in Biology & Researcher · IPK Gatersleben',
+    place: 'Georg-August-Universität Göttingen · Germany',
+    detail: 'Genetics & Physiology of Root Development Lab',
+    photos: [
+      {
+        url: `${import.meta.env.BASE_URL}assets/aistudio/Genetics_and_Physiology_of_Root_Development_Lab_0e1afec8.webp`,
+        caption: 'Genetics and Physiology of Root Development Lab, IPK Gatersleben.',
+        objectPosition: 'center',
+      },
+    ],
+  },
+  {
+    id: 'ipk-outreach',
+    date: '2023 – 2026',
+    category: 'honors',
+    kindLabel: 'Outreach',
+    title: 'Volunteer & Organizer · IPK Open-Door Day',
+    place: 'Gatersleben, Germany',
+  },
+  {
+    id: 'botanik-2024',
     date: 'Sep 2024',
-    event: 'Botanik Tagung 2024 — German Society for Plant Sciences',
-    location: 'Halle (Saale), Germany',
-    format: 'Poster presentation',
-    title:
-      'Phenotypic and transcriptional outputs of an ancestral wheat allele on spike morphogenesis',
-    authors: 'Tawale AB, Abbai R, Schnurbusch T, Golan G',
+    category: 'conferences',
+    kindLabel: 'Poster',
+    title: 'Botanik Tagung 2024 — German Society for Plant Sciences',
+    place: 'Halle (Saale), Germany',
+    detail: 'Ancestral wheat allele outputs on spike morphogenesis',
     photos: [
       {
         url: `${import.meta.env.BASE_URL}assets/aistudio/Botanik_Tagung_2024_dc485b97.webp`,
@@ -497,75 +457,89 @@ export const conferences: ConferenceItem[] = [
       },
     ],
   },
+  {
+    id: 'masters-ipk',
+    date: '2023 – 2024',
+    category: 'roles',
+    kindLabel: 'Master’s',
+    title: 'Master’s Researcher & Assistant · Plant Architecture Lab',
+    place: 'IPK Gatersleben, Germany',
+    photos: [
+      {
+        url: `${import.meta.env.BASE_URL}assets/aistudio/Plant_Architecture_Lab_e8235e57.webp`,
+        caption: 'Plant Architecture Lab, IPK Gatersleben.',
+        objectPosition: 'center',
+      },
+    ],
+  },
+  {
+    id: 'intern-iiser',
+    date: '2022 – 2023',
+    category: 'roles',
+    kindLabel: 'Intern',
+    title: 'Undergraduate Research Intern · Plant Functional Genomics Lab',
+    place: 'IISER Tirupati, India',
+    photos: [
+      {
+        url: `${import.meta.env.BASE_URL}assets/aistudio/Plant_Functional_Genomics_Lab_7fe1dbc6.webp`,
+        caption:
+          'Plant Functional Genomics Lab (Dr. Eswarayya Ramireddy), IISER Tirupati.',
+        objectPosition: 'center',
+      },
+    ],
+  },
+  {
+    id: 'igem-gold',
+    date: '2021',
+    category: 'honors',
+    kindLabel: 'Award',
+    title: 'Gold Medal — iGEM Competition (Undergraduate Category)',
+    place: 'iGEM Foundation · Cambridge, MA, USA',
+  },
+  {
+    id: 'igem-role',
+    date: '2020 – 2021',
+    category: 'roles',
+    kindLabel: 'Wet lab',
+    title: 'Wet Lab Researcher · iGEM Synthetic Biology Team',
+    place: 'IISER Tirupati, India',
+  },
+  {
+    id: 'bsms-iiser',
+    date: '2019 – 2024',
+    category: 'roles',
+    kindLabel: 'Degree',
+    title: 'Integrated BS–MS in Biology',
+    place: 'IISER Tirupati, India',
+  },
+  {
+    id: 'inspire',
+    date: '2019 – 2024',
+    category: 'honors',
+    kindLabel: 'Fellowship',
+    title: 'INSPIRE National Merit Fellowship',
+    place: 'Dept. of Science & Technology, Government of India',
+  },
+  {
+    id: 'iiser-outreach',
+    date: '2019 – 2023',
+    category: 'honors',
+    kindLabel: 'Outreach',
+    title: 'Student Volunteer · Science Festivals & Outreach',
+    place: 'IISER Tirupati, India',
+  },
 ];
 
-export const outreach: OutreachItem[] = [
-  {
-    period: '2023 – 2026',
-    role: 'Volunteer & Organizer',
-    organization: 'IPK Open-Door Day',
-    location: 'Gatersleben, Germany',
-    description:
-      'Coordinating hands-on plant genetics demonstrations, science communication, and public outreach activities.',
-  },
-  {
-    period: '2019 – 2023',
-    role: 'Student Volunteer',
-    organization: 'IISER Tirupati',
-    location: 'Tirupati, India',
-    description:
-      'Supporting institutional science festivals and community outreach events.',
-  },
-];
-
-export const toolkitCategories: ToolkitCategory[] = [
-  {
-    title: 'Genomics & Bioinformatics',
-    description: 'Association mapping, enrichment, and transcriptomics.',
-    items: [
-      'GAPIT v3.0 (FarmCPU, MLMM)',
-      'PLINK LD pruning',
-      'clusterProfiler & GenomicRanges',
-      'Ensembl Plants / BioMart & PLAZA 5.0',
-      'Wheat eFP Browser & UniProt',
-      'Bulk RNA-seq (Galaxy)',
-      'PyMOL & Cytoscape',
-    ],
-  },
-  {
-    title: 'Statistical Modeling',
-    description: 'Reproducible inference in R for complex field designs.',
-    items: [
-      'R & RStudio (tidyverse, ggplot2, patchwork)',
-      'glmmTMB, lme4, DHARMa, emmeans',
-      'Allometric scaling (SMA / smatr, OLS, GLM, ANCOVA)',
-      'BLUEs & genotypic repeatability',
-      'Multivariate PCA (FactoMineR)',
-    ],
-  },
-  {
-    title: 'Microscopy & Phenotyping',
-    description: 'High-throughput anatomical and whole-plant trials.',
-    items: [
-      'Rapid Anatomics Tool (RAT)',
-      'Stain-free UV autofluorescence microscopy',
-      'ImageJ / Fiji quantitative analysis',
-      'Stereomicroscopic tissue dissection',
-      'Shovelomics & hydroponics',
-      'Field & greenhouse RCBD trials',
-    ],
-  },
-  {
-    title: 'Molecular Biology & Graphics',
-    description: 'Bench workflows and publication-grade figure design.',
-    items: [
-      'Gateway & Golden Gate cloning',
-      'Primer & gRNA design, PCR, plasmid isolation',
-      'Plant DNA & fungal/plant RNA extraction',
-      'SnapGene & Benchling',
-      'Inkscape, BioRender & Affinity Suite V2',
-    ],
-  },
+export const toolkitSummary: string[] = [
+  'R (tidyverse, ggplot2, smatr, patchwork)',
+  'GAPIT v3.0 & PLINK',
+  'GenomicRanges & clusterProfiler',
+  'Ensembl Plants / PLAZA 5.0',
+  'Galaxy RNA-seq',
+  'ImageJ / Fiji & RAT',
+  'Gateway & Golden Gate cloning',
+  'SnapGene & Benchling',
+  'Inkscape, BioRender & Affinity V2',
 ];
 
 export const labPhotoBunch: LabPhotoItem[] = [
