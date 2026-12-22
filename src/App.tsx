@@ -77,8 +77,8 @@ export default function App() {
       <main>
         <Hero onOpenCvPreview={() => setCvModalOpen(true)} />
         <AboutSection metrics={metrics} />
-        <RootAnatomyPlayground />
         <ResearchThemes onJumpToPublications={handleJumpToPublications} />
+        <RootAnatomyPlayground />
         <PublicationsSection
           activeFilter={pubFilter}
           onFilterChange={setPubFilter}

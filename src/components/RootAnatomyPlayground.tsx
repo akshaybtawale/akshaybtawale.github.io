@@ -864,7 +864,7 @@ export function RootAnatomyPlayground() {
     <section
       id="anatomy-lab"
       aria-label="Interactive wheat nodal root architecture, microscope curtain, and anatomy loupe"
-      className="border-t border-linen/80 py-16 transition-colors duration-200 dark:border-botanical-800 sm:py-20"
+      className="border-b border-linen/80 py-16 transition-colors duration-200 dark:border-botanical-800 sm:py-20"
     >
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
