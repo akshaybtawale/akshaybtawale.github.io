@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ExternalLink, Mail } from 'lucide-react';
+import { ArrowRight, Mail } from 'lucide-react';
 import { PROFILE_PHOTO_URL, profile } from '../data/portfolio';
 import { HerbariumWatermark } from './HerbariumWatermark';
 
@@ -62,37 +62,37 @@ export function Hero() {
                     label: 'Google Scholar',
                     href: profile.links.scholar,
                     external: true,
-                    kind: 'external' as const,
+                    isMail: false,
                   },
                   {
                     label: 'ResearchGate',
                     href: profile.links.researchgate,
                     external: true,
-                    kind: 'external' as const,
+                    isMail: false,
                   },
                   {
                     label: 'ORCID',
                     href: profile.links.orcid,
                     external: true,
-                    kind: 'external' as const,
+                    isMail: false,
                   },
                   {
                     label: 'LinkedIn',
                     href: profile.links.linkedin,
                     external: true,
-                    kind: 'plain' as const,
+                    isMail: false,
                   },
                   {
                     label: 'GitHub',
                     href: profile.links.github,
                     external: true,
-                    kind: 'plain' as const,
+                    isMail: false,
                   },
                   {
                     label: 'Email',
                     href: `mailto:${profile.email}`,
                     external: false,
-                    kind: 'mail' as const,
+                    isMail: true,
                   },
                 ].map((link, index) => (
                   <span key={link.label} className="inline-flex items-center gap-4">
@@ -110,19 +110,13 @@ export function Hero() {
                       rel={link.external ? 'noopener noreferrer' : undefined}
                       className="group relative inline-flex items-center gap-1 whitespace-nowrap pb-0.5 font-medium transition-colors duration-200 after:absolute after:right-0 after:bottom-0 after:left-0 after:h-[1.5px] after:origin-left after:scale-x-0 after:rounded-full after:bg-gradient-to-r after:from-forest after:to-wheat after:transition-transform after:duration-300 after:ease-out hover:text-forest hover:after:scale-x-100 focus-visible:text-forest focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest focus-visible:after:scale-x-100 motion-reduce:after:transition-none dark:after:from-wheat-light dark:after:to-wheat-bright dark:hover:text-wheat-light dark:focus-visible:text-wheat-light dark:focus-visible:outline-wheat-light"
                     >
-                      {link.kind === 'mail' && (
+                      {link.isMail && (
                         <Mail
                           className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-px group-focus-visible:-translate-y-px motion-reduce:transition-none"
                           aria-hidden="true"
                         />
                       )}
                       {link.label}
-                      {link.kind === 'external' && (
-                        <ExternalLink
-                          className="h-3 w-3 opacity-65 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 group-focus-visible:translate-x-0.5 group-focus-visible:-translate-y-0.5 group-focus-visible:opacity-100 motion-reduce:transition-none"
-                          aria-hidden="true"
-                        />
-                      )}
                     </a>
                   </span>
                 ))}
