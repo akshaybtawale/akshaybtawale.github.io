@@ -447,7 +447,7 @@ export function AcademicSection() {
                               className="group relative aspect-[3/2] w-24 shrink-0 cursor-zoom-in overflow-hidden rounded-lg border border-linen bg-parchment/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest dark:border-botanical-700 dark:bg-botanical-900 dark:focus-visible:outline-wheat-light sm:w-28"
                             >
                               <img
-                                src={photo.url}
+                                src={photo.thumbUrl ?? photo.url}
                                 alt={photo.caption ?? entry.title}
                                 loading="lazy"
                                 decoding="async"

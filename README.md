@@ -25,8 +25,9 @@ akshaybtawale.github.io/
 │   └── assets/
 │       └── aistudio/                  # Your CV PDF + all photos (portrait, lab, field, conferences)
 │           ├── Akshay_B_Tawale_CV.pdf
-│           ├── IMG_2877_Copy_Copy_b6ed580e.jpg   # Main portrait photo
-│           └── *.webp                            # Conference, lab & fieldwork photos
+│           ├── IMG_2877_Copy_Copy_b6ed580e.jpg   # Full portrait (used for link/social previews)
+│           ├── *.webp                            # Full-size photos (loaded only when opened)
+│           └── thumbs/                           # Lightweight preview versions & 640px portrait
 │
 ├── src/
 │   ├── main.tsx                       # Starts the website & adds image right-click/drag protection

@@ -2,7 +2,7 @@ export const CV_PDF_URL = `${import.meta.env.BASE_URL}assets/aistudio/Akshay_B_T
 export const SITE_LAST_UPDATED = 'December 2026';
 export const CV_LAST_UPDATED = 'December 2026';
 
-export const PROFILE_PHOTO_URL = `${import.meta.env.BASE_URL}assets/aistudio/IMG_2877_Copy_Copy_b6ed580e.jpg`;
+export const PROFILE_PHOTO_URL = `${import.meta.env.BASE_URL}assets/aistudio/thumbs/IMG_2877_Copy_Copy_b6ed580e.webp`;
 
 export interface Author {
   name: string;
@@ -63,6 +63,7 @@ export type TimelineCategory = 'roles' | 'conferences' | 'honors';
 
 export interface TimelinePhoto {
   url: string;
+  thumbUrl?: string;
   label?: string;
   caption?: string;
   objectPosition?: 'top' | 'center';
@@ -88,6 +89,7 @@ export type LabPhotoCategory = 'lab' | 'field';
 export interface LabPhotoItem {
   id: string;
   url: string;
+  thumbUrl?: string;
   category: LabPhotoCategory;
   categoryLabel: string;
   title: string;
@@ -412,6 +414,7 @@ export const timelineItems: TimelineEntry[] = [
     photos: [
       {
         url: `${import.meta.env.BASE_URL}assets/aistudio/Plant_Functional_Genomics_Lab_7fe1dbc6.webp`,
+        thumbUrl: `${import.meta.env.BASE_URL}assets/aistudio/thumbs/Plant_Functional_Genomics_Lab_7fe1dbc6.webp`,
         caption:
           'Plant Functional Genomics Lab (Dr. Eswarayya Ramireddy), IISER Tirupati.',
         objectPosition: 'center',
@@ -429,6 +432,7 @@ export const timelineItems: TimelineEntry[] = [
     photos: [
       {
         url: `${import.meta.env.BASE_URL}assets/aistudio/Plant_Architecture_Lab_e8235e57.webp`,
+        thumbUrl: `${import.meta.env.BASE_URL}assets/aistudio/thumbs/Plant_Architecture_Lab_e8235e57.webp`,
         caption: 'Plant Architecture Lab, IPK Gatersleben.',
         objectPosition: 'center',
       },
@@ -453,6 +457,7 @@ export const timelineItems: TimelineEntry[] = [
     photos: [
       {
         url: `${import.meta.env.BASE_URL}assets/aistudio/Botanik_Tagung_2024_dc485b97.webp`,
+        thumbUrl: `${import.meta.env.BASE_URL}assets/aistudio/thumbs/Botanik_Tagung_2024_dc485b97.webp`,
         label: 'Poster',
         caption:
           'Poster presentation (P-339) — Botanik Tagung 2024, Halle (Saale), Germany.',
@@ -473,6 +478,7 @@ export const timelineItems: TimelineEntry[] = [
     photos: [
       {
         url: `${import.meta.env.BASE_URL}assets/aistudio/Genetics_and_Physiology_of_Root_Development_Lab_0e1afec8.webp`,
+        thumbUrl: `${import.meta.env.BASE_URL}assets/aistudio/thumbs/Genetics_and_Physiology_of_Root_Development_Lab_0e1afec8.webp`,
         caption: 'Genetics and Physiology of Root Development Lab, IPK Gatersleben.',
         objectPosition: 'center',
       },
@@ -489,6 +495,7 @@ export const timelineItems: TimelineEntry[] = [
     photos: [
       {
         url: `${import.meta.env.BASE_URL}assets/aistudio/68th_Annual_Maize_Genetics_Meeting_Workshop_Talk_272534ca.webp`,
+        thumbUrl: `${import.meta.env.BASE_URL}assets/aistudio/thumbs/68th_Annual_Maize_Genetics_Meeting_Workshop_Talk_272534ca.webp`,
         label: 'Talk',
         caption:
           'Workshop talk — 68th Annual Maize Genetics Meeting, Cologne, Germany.',
@@ -496,6 +503,7 @@ export const timelineItems: TimelineEntry[] = [
       },
       {
         url: `${import.meta.env.BASE_URL}assets/aistudio/68th_Annual_Maize_Genetics_Meeting_1c3f4150.webp`,
+        thumbUrl: `${import.meta.env.BASE_URL}assets/aistudio/thumbs/68th_Annual_Maize_Genetics_Meeting_1c3f4150.webp`,
         label: 'Poster',
         caption:
           'Poster presentation — 68th Annual Maize Genetics Meeting, Cologne, Germany.',
@@ -514,6 +522,7 @@ export const timelineItems: TimelineEntry[] = [
     photos: [
       {
         url: `${import.meta.env.BASE_URL}assets/aistudio/11th_International_Symposium_on_Root_Development_d4613e8d.webp`,
+        thumbUrl: `${import.meta.env.BASE_URL}assets/aistudio/thumbs/11th_International_Symposium_on_Root_Development_d4613e8d.webp`,
         label: 'Poster',
         caption:
           'Poster presentation — 11th International Symposium on Root Development, Specchiolla, Italy.',
@@ -549,6 +558,7 @@ export const labPhotoBunch: LabPhotoItem[] = [
   {
     id: 'root-washing-station',
     url: `${import.meta.env.BASE_URL}assets/aistudio/IMG_2030_00fb0b79.webp`,
+    thumbUrl: `${import.meta.env.BASE_URL}assets/aistudio/thumbs/IMG_2030_00fb0b79.webp`,
     category: 'lab',
     categoryLabel: 'Greenhouse',
     title: 'Root washing station',
@@ -560,6 +570,7 @@ export const labPhotoBunch: LabPhotoItem[] = [
   {
     id: 'root-system-harvest',
     url: `${import.meta.env.BASE_URL}assets/aistudio/IMG-20250401-WA0014_bc1155ec.webp`,
+    thumbUrl: `${import.meta.env.BASE_URL}assets/aistudio/thumbs/IMG-20250401-WA0014_bc1155ec.webp`,
     category: 'lab',
     categoryLabel: 'Greenhouse',
     title: 'Full cereal root harvest',
@@ -573,6 +584,7 @@ export const labPhotoBunch: LabPhotoItem[] = [
   {
     id: 'wheat-trial-panorama',
     url: `${import.meta.env.BASE_URL}assets/aistudio/IMG_1150_d8076d91_web.webp`,
+    thumbUrl: `${import.meta.env.BASE_URL}assets/aistudio/thumbs/IMG_1150_d8076d91_web.webp`,
     category: 'field',
     categoryLabel: 'Fieldwork',
     title: 'Experimental wheat field',
@@ -584,6 +596,7 @@ export const labPhotoBunch: LabPhotoItem[] = [
   {
     id: 'wheat-field-excavation',
     url: `${import.meta.env.BASE_URL}assets/aistudio/IMG_0978_8ea33d58.webp`,
+    thumbUrl: `${import.meta.env.BASE_URL}assets/aistudio/thumbs/IMG_0978_8ea33d58.webp`,
     category: 'field',
     categoryLabel: 'Fieldwork',
     title: 'Excavating wheat plots',
@@ -597,6 +610,7 @@ export const labPhotoBunch: LabPhotoItem[] = [
   {
     id: 'greenhouse-wheat-grid',
     url: `${import.meta.env.BASE_URL}assets/aistudio/IMG20250807132525_d03640e4.webp`,
+    thumbUrl: `${import.meta.env.BASE_URL}assets/aistudio/thumbs/IMG20250807132525_d03640e4.webp`,
     category: 'lab',
     categoryLabel: 'Greenhouse',
     title: 'Greenhouse trial setup',
@@ -608,6 +622,7 @@ export const labPhotoBunch: LabPhotoItem[] = [
   {
     id: 'root-length-check',
     url: `${import.meta.env.BASE_URL}assets/aistudio/IMG_0436_7614b62d.webp`,
+    thumbUrl: `${import.meta.env.BASE_URL}assets/aistudio/thumbs/IMG_0436_7614b62d.webp`,
     category: 'lab',
     categoryLabel: 'Greenhouse',
     title: 'Measuring root length',
@@ -621,6 +636,7 @@ export const labPhotoBunch: LabPhotoItem[] = [
   {
     id: 'wet-lab-bench',
     url: `${import.meta.env.BASE_URL}assets/aistudio/IMG-20231016-WA0014_4c45ff29.webp`,
+    thumbUrl: `${import.meta.env.BASE_URL}assets/aistudio/thumbs/IMG-20231016-WA0014_4c45ff29.webp`,
     category: 'lab',
     categoryLabel: 'Wet Lab',
     title: 'Bench sample preparation',
@@ -632,6 +648,7 @@ export const labPhotoBunch: LabPhotoItem[] = [
   {
     id: 'field-sampling-overview',
     url: `${import.meta.env.BASE_URL}assets/aistudio/IMG20250519085748_edc6bd07.webp`,
+    thumbUrl: `${import.meta.env.BASE_URL}assets/aistudio/thumbs/IMG20250519085748_edc6bd07.webp`,
     category: 'field',
     categoryLabel: 'Fieldwork',
     title: 'Field sampling plots',

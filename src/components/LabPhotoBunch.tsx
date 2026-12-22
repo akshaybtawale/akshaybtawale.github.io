@@ -234,7 +234,7 @@ export function LabPhotoBunch({ photos }: LabPhotoBunchProps) {
                   } ${ASPECT_CLASSES[photo.aspect]}`}
                 >
                   <img
-                    src={photo.url}
+                    src={photo.thumbUrl ?? photo.url}
                     alt={photo.caption}
                     loading="lazy"
                     decoding="async"
