@@ -252,6 +252,7 @@ export function AcademicSection() {
               aria-hidden="true"
               className="pointer-events-none absolute top-0 bottom-0 left-0 w-5"
             >
+              {/* Faint archival guide path */}
               <svg
                 viewBox="0 0 20 1000"
                 preserveAspectRatio="none"
@@ -260,20 +261,29 @@ export function AcademicSection() {
                 stroke="currentColor"
                 strokeLinecap="round"
               >
-                {/* Faint archival guide path */}
                 <path
-                  d="M10 0 C9 125, 11 250, 10 375 C8.5 500, 11.5 625, 10 750 C8.5 875, 11 940, 10 1000"
+                  d="M10 0 C9.4 125, 10.6 250, 10 375 C9.4 500, 10.6 625, 10 750 C9.4 875, 10.6 940, 10 1000"
                   strokeWidth="1.2"
                   opacity="0.16"
                   vectorEffect="non-scaling-stroke"
                 />
-                {/* Growing primary root */}
+              </svg>
+
+              {/* Growing primary root clipped strictly to the exact same % as the tip dot */}
+              <svg
+                viewBox="0 0 20 1000"
+                preserveAspectRatio="none"
+                className="absolute inset-0 h-full w-full text-forest dark:text-wheat-light"
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
+                style={{
+                  clipPath: `inset(0 0 ${(1 - effectiveProgress) * 100}% 0)`,
+                }}
+              >
                 <path
-                  d="M10 0 C9 125, 11 250, 10 375 C8.5 500, 11.5 625, 10 750 C8.5 875, 11 940, 10 1000"
-                  pathLength={1}
+                  d="M10 0 C9.4 125, 10.6 250, 10 375 C9.4 500, 10.6 625, 10 750 C9.4 875, 10.6 940, 10 1000"
                   strokeWidth="2.1"
-                  strokeDasharray="1"
-                  strokeDashoffset={1 - effectiveProgress}
                   opacity="0.88"
                   vectorEffect="non-scaling-stroke"
                 />
@@ -281,7 +291,7 @@ export function AcademicSection() {
 
               {/* Subtle root cap / growing tip */}
               <span
-                className="absolute left-[10px] h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-forest shadow-[0_0_0_3px_rgba(31,78,61,0.16)] transition-opacity duration-300 dark:bg-wheat-light dark:shadow-[0_0_0_3px_rgba(226,184,94,0.2)]"
+                className="absolute left-[10px] h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-forest shadow-[0_0_0_3px_rgba(31,78,61,0.16)] transition-opacity duration-200 dark:bg-wheat-light dark:shadow-[0_0_0_3px_rgba(226,184,94,0.2)]"
                 style={{
                   top: `${effectiveProgress * 100}%`,
                   opacity: effectiveProgress > 0.01 ? 1 : 0,
