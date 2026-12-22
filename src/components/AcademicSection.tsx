@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Maximize2, X } from 'lucide-react';
 import {
   labPhotoBunch,
@@ -27,15 +27,148 @@ const FILTER_OPTIONS: { id: FilterOption; label: string }[] = [
   { id: 'honors', label: 'Awards & Outreach' },
 ];
 
+/** Organic lateral root branch connecting each milestone to the growing primary root. */
+function LateralBranch({
+  reached,
+  isCurrent,
+  isUpcoming,
+}: {
+  reached: boolean;
+  isCurrent: boolean;
+  isUpcoming: boolean;
+}) {
+  return (
+    <svg
+      viewBox="0 0 40 36"
+      aria-hidden="true"
+      className={`pointer-events-none absolute top-1/2 -left-10 h-9 w-10 -translate-y-1/2 overflow-visible ${
+        isCurrent
+          ? 'text-wheat dark:text-wheat-light'
+          : 'text-forest dark:text-wheat-light'
+      }`}
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      {/* Subtle node junction centered exactly on the primary taproot (x=10) */}
+      <circle
+        cx="10"
+        cy="18"
+        r={isCurrent ? 3.5 : 2.5}
+        fill="currentColor"
+        stroke="none"
+        className={`origin-[10px_18px] transition-all duration-500 ${
+          reached ? 'scale-100 opacity-100' : 'scale-75 opacity-25'
+        }`}
+      />
+
+      {/* Curved lateral root branch */}
+      <path
+        d={
+          isCurrent
+            ? 'M10 18 C17 18, 22 14, 34 15'
+            : 'M10 18 C18 18, 24 20, 34 19'
+        }
+        strokeWidth={isCurrent ? '1.8' : '1.35'}
+        strokeDasharray={isUpcoming ? '2.5 3.5' : undefined}
+        className={`transition-opacity duration-500 ${
+          reached ? (isUpcoming ? 'opacity-65' : 'opacity-85') : 'opacity-20'
+        }`}
+      />
+
+      {/* Fine secondary root hairs on the current PhD milestone */}
+      {isCurrent && (
+        <g
+          strokeWidth="0.9"
+          className={`transition-opacity duration-700 delay-150 ${
+            reached ? 'opacity-80' : 'opacity-0'
+          }`}
+        >
+          <path d="M15 16.5 L17 10.5" />
+          <path d="M19 15.8 L22 9.5" />
+          <path d="M24 14.8 L27.5 8.5" />
+          <path d="M29 14.6 L32 9.5" />
+          <path d="M16 18.2 L18.5 23.5" />
+          <path d="M21.5 17 L24 23" />
+          <path d="M26.5 16.2 L29.5 22.2" />
+          <path d="M31.5 16 L34.5 21" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
 export function AcademicSection() {
   const [activeFilter, setActiveFilter] = useState<FilterOption>('all');
   const [selectedPhoto, setSelectedPhoto] = useState<LightboxPhoto | null>(
     null
   );
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  const listRef = useRef<HTMLOListElement>(null);
   const lightboxRef = useRef<HTMLDivElement>(null);
   const closePhoto = useCallback(() => setSelectedPhoto(null), []);
 
   useModalFocus(selectedPhoto !== null, lightboxRef, closePhoto);
+
+  // Respect prefers-reduced-motion: show the primary root fully grown immediately
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setReducedMotion(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  // Scroll-driven primary root growth synced to the timeline list position
+  useEffect(() => {
+    if (reducedMotion) {
+      setScrollProgress(1);
+      return;
+    }
+
+    let rafId = 0;
+    const update = () => {
+      rafId = 0;
+      const el = listRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      // Begin growing as the top enters ~78% down the viewport, finish near ~78% at the bottom
+      const anchor = vh * 0.78;
+      const total = Math.max(rect.height, 1);
+      const raw = (anchor - rect.top) / total;
+      const clamped = Math.max(0, Math.min(1, raw));
+      setScrollProgress((prev) =>
+        Math.abs(prev - clamped) < 0.002 ? prev : clamped
+      );
+    };
+
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    const ro =
+      typeof ResizeObserver !== 'undefined' && listRef.current
+        ? new ResizeObserver(schedule)
+        : null;
+    if (ro && listRef.current) ro.observe(listRef.current);
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      ro?.disconnect();
+    };
+  }, [activeFilter, reducedMotion]);
+
+  const effectiveProgress = reducedMotion ? 1 : scrollProgress;
 
   const visibleItems = useMemo(() => {
     if (activeFilter === 'all') return timelineItems;
@@ -66,7 +199,7 @@ export function AcademicSection() {
 
   return (
     <div id="academic">
-      {/* Compact Unified Academic Timeline */}
+      {/* Compact Unified Academic Timeline with Growing Primary Root */}
       <section className="border-t border-linen/80 bg-parchment/45 py-16 transition-colors duration-200 dark:border-botanical-800 dark:bg-botanical-900/50 sm:py-20">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
           <div className="flex flex-col gap-5 border-b border-linen pb-6 dark:border-botanical-700 lg:flex-row lg:items-end lg:justify-between">
@@ -113,123 +246,196 @@ export function AcademicSection() {
             </div>
           </div>
 
-          <ol className="divide-y divide-linen/80 border-b border-linen dark:divide-botanical-800 dark:border-botanical-800">
-            {visibleItems.map((entry) => (
-              <li
-                key={entry.id}
-                className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-12 sm:items-center sm:gap-4"
+          <div className="relative pl-10">
+            {/* Primary Root Track & Scroll-Driven Taproot */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-0 bottom-0 left-0 w-5"
+            >
+              <svg
+                viewBox="0 0 20 1000"
+                preserveAspectRatio="none"
+                className="h-full w-full text-forest dark:text-wheat-light"
+                fill="none"
+                stroke="currentColor"
+                strokeLinecap="round"
               >
-                <div className="flex items-baseline gap-2.5 sm:col-span-3 lg:col-span-2">
-                  <span
-                    className={`font-mono text-xs font-medium tabular-nums ${
-                      entry.upcoming
-                        ? 'text-wheat dark:text-wheat-light'
-                        : 'text-forest dark:text-wheat-light'
+                {/* Faint archival guide path */}
+                <path
+                  d="M10 0 C9 125, 11 250, 10 375 C8.5 500, 11.5 625, 10 750 C8.5 875, 11 940, 10 1000"
+                  strokeWidth="1.2"
+                  opacity="0.16"
+                  vectorEffect="non-scaling-stroke"
+                />
+                {/* Growing primary root */}
+                <path
+                  d="M10 0 C9 125, 11 250, 10 375 C8.5 500, 11.5 625, 10 750 C8.5 875, 11 940, 10 1000"
+                  pathLength={1}
+                  strokeWidth="2.1"
+                  strokeDasharray="1"
+                  strokeDashoffset={1 - effectiveProgress}
+                  opacity="0.88"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </svg>
+
+              {/* Subtle root cap / growing tip */}
+              <span
+                className="absolute left-[10px] h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-forest shadow-[0_0_0_3px_rgba(31,78,61,0.16)] transition-opacity duration-300 dark:bg-wheat-light dark:shadow-[0_0_0_3px_rgba(226,184,94,0.2)]"
+                style={{
+                  top: `${effectiveProgress * 100}%`,
+                  opacity: effectiveProgress > 0.01 ? 1 : 0,
+                }}
+              />
+            </div>
+
+            <ol
+              ref={listRef}
+              className="divide-y divide-linen/80 border-b border-linen dark:divide-botanical-800 dark:border-botanical-800"
+            >
+              {visibleItems.map((entry, idx) => {
+                const threshold =
+                  visibleItems.length > 1
+                    ? (idx + 0.35) / visibleItems.length
+                    : 0.1;
+                const reached = effectiveProgress >= threshold;
+                const isCurrent = entry.id === 'phd-ipk';
+
+                return (
+                  <li
+                    key={entry.id}
+                    className={`relative grid grid-cols-1 gap-2 py-4 transition-colors sm:grid-cols-12 sm:items-center sm:gap-4 ${
+                      isCurrent ? 'bg-forest/[0.03] dark:bg-wheat-light/[0.03]' : ''
                     }`}
                   >
-                    {entry.date}
-                  </span>
-                  <span className="font-mono text-[10px] tracking-wide text-ink-muted uppercase dark:text-ivory-muted">
-                    {entry.kindLabel}
-                  </span>
-                </div>
+                    <LateralBranch
+                      reached={reached}
+                      isCurrent={isCurrent}
+                      isUpcoming={Boolean(entry.upcoming)}
+                    />
 
-                <div
-                  className={
-                    entry.photos?.length
-                      ? 'flex flex-col gap-3 sm:col-span-9 sm:flex-row sm:items-center sm:justify-between lg:col-span-10'
-                      : 'sm:col-span-9 lg:col-span-10'
-                  }
-                >
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium leading-snug text-ink dark:text-ivory">
-                      {entry.titleUrl ? (
-                        <a
-                          href={entry.titleUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline decoration-linen underline-offset-4 transition-colors hover:text-forest hover:decoration-forest dark:decoration-botanical-700 dark:hover:text-wheat-light dark:hover:decoration-wheat-light"
-                        >
-                          {entry.title}
-                        </a>
-                      ) : (
-                        entry.title
-                      )}
-                      <span className="mx-1.5 font-normal text-ink-muted/70 dark:text-ivory-muted/60">
-                        ·
+                    <div className="flex items-baseline gap-2.5 sm:col-span-3 lg:col-span-2">
+                      <span
+                        className={`font-mono text-xs font-medium tabular-nums ${
+                          entry.upcoming || isCurrent
+                            ? 'text-wheat dark:text-wheat-light'
+                            : 'text-forest dark:text-wheat-light'
+                        }`}
+                      >
+                        {entry.date}
                       </span>
-                      {entry.placeUrl ? (
-                        <a
-                          href={entry.placeUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-normal text-ink-muted underline decoration-linen underline-offset-4 transition-colors hover:text-forest hover:decoration-forest dark:text-ivory-muted dark:decoration-botanical-700 dark:hover:text-wheat-light dark:hover:decoration-wheat-light"
-                        >
-                          {entry.place}
-                        </a>
-                      ) : (
-                        <span className="font-normal text-ink-muted dark:text-ivory-muted">
-                          {entry.place}
-                        </span>
-                      )}
-                    </p>
-                    {entry.detail && (
-                      <p className="mt-0.5 text-xs italic text-ink-muted dark:text-ivory-muted">
-                        {entry.detailUrl ? (
-                          <a
-                            href={entry.detailUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="underline decoration-linen underline-offset-4 transition-colors hover:text-forest hover:decoration-forest dark:decoration-botanical-700 dark:hover:text-wheat-light dark:hover:decoration-wheat-light"
-                          >
-                            {entry.detail}
-                          </a>
-                        ) : (
-                          entry.detail
-                        )}
-                      </p>
-                    )}
-                  </div>
+                      <span className="font-mono text-[10px] tracking-wide text-ink-muted uppercase dark:text-ivory-muted">
+                        {entry.kindLabel}
+                      </span>
+                    </div>
 
-                  {entry.photos && entry.photos.length > 0 && (
-                    <div className="flex shrink-0 items-center gap-2">
-                      {entry.photos.map((photo) => (
-                        <button
-                          key={photo.url}
-                          type="button"
-                          onClick={() => openPhoto(entry, photo)}
-                          aria-label={`Enlarge ${photo.label ?? 'photo'} for ${entry.title}`}
-                          className="group relative aspect-[3/2] w-24 shrink-0 cursor-zoom-in overflow-hidden rounded-lg border border-linen bg-parchment/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest dark:border-botanical-700 dark:bg-botanical-900 dark:focus-visible:outline-wheat-light sm:w-28"
-                        >
-                          <img
-                            src={photo.url}
-                            alt={photo.caption ?? entry.title}
-                            loading="lazy"
-                            decoding="async"
-                            draggable={false}
-                            className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04] ${
-                              photo.objectPosition === 'top'
-                                ? 'object-[50%_20%]'
-                                : 'object-center'
-                            }`}
-                          />
-                          <div aria-hidden="true" data-image-shield className="absolute inset-0" />
-                          {photo.label && entry.photos && entry.photos.length > 1 && (
-                            <span className="pointer-events-none absolute bottom-1 left-1 rounded bg-botanical-950/75 px-1 py-0.5 font-mono text-[9px] font-medium leading-none text-ivory backdrop-blur-xs">
-                              {photo.label}
+                    <div
+                      className={
+                        entry.photos?.length
+                          ? 'flex flex-col gap-3 sm:col-span-9 sm:flex-row sm:items-center sm:justify-between lg:col-span-10'
+                          : 'sm:col-span-9 lg:col-span-10'
+                      }
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-medium leading-snug text-ink dark:text-ivory">
+                          {entry.titleUrl ? (
+                            <a
+                              href={entry.titleUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="underline decoration-linen underline-offset-4 transition-colors hover:text-forest hover:decoration-forest dark:decoration-botanical-700 dark:hover:text-wheat-light dark:hover:decoration-wheat-light"
+                            >
+                              {entry.title}
+                            </a>
+                          ) : (
+                            entry.title
+                          )}
+                          <span className="mx-1.5 font-normal text-ink-muted/70 dark:text-ivory-muted/60">
+                            ·
+                          </span>
+                          {entry.placeUrl ? (
+                            <a
+                              href={entry.placeUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-normal text-ink-muted underline decoration-linen underline-offset-4 transition-colors hover:text-forest hover:decoration-forest dark:text-ivory-muted dark:decoration-botanical-700 dark:hover:text-wheat-light dark:hover:decoration-wheat-light"
+                            >
+                              {entry.place}
+                            </a>
+                          ) : (
+                            <span className="font-normal text-ink-muted dark:text-ivory-muted">
+                              {entry.place}
                             </span>
                           )}
-                          <span className="pointer-events-none absolute right-1 bottom-1 inline-flex h-5 w-5 items-center justify-center rounded bg-botanical-950/70 text-ivory opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                            <Maximize2 className="h-2.5 w-2.5" aria-hidden="true" />
-                          </span>
-                        </button>
-                      ))}
+                        </p>
+                        {entry.detail && (
+                          <p className="mt-0.5 text-xs italic text-ink-muted dark:text-ivory-muted">
+                            {entry.detailUrl ? (
+                              <a
+                                href={entry.detailUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="underline decoration-linen underline-offset-4 transition-colors hover:text-forest hover:decoration-forest dark:decoration-botanical-700 dark:hover:text-wheat-light dark:hover:decoration-wheat-light"
+                              >
+                                {entry.detail}
+                              </a>
+                            ) : (
+                              entry.detail
+                            )}
+                          </p>
+                        )}
+                      </div>
+
+                      {entry.photos && entry.photos.length > 0 && (
+                        <div className="flex shrink-0 items-center gap-2">
+                          {entry.photos.map((photo) => (
+                            <button
+                              key={photo.url}
+                              type="button"
+                              onClick={() => openPhoto(entry, photo)}
+                              aria-label={`Enlarge ${photo.label ?? 'photo'} for ${entry.title}`}
+                              className="group relative aspect-[3/2] w-24 shrink-0 cursor-zoom-in overflow-hidden rounded-lg border border-linen bg-parchment/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest dark:border-botanical-700 dark:bg-botanical-900 dark:focus-visible:outline-wheat-light sm:w-28"
+                            >
+                              <img
+                                src={photo.url}
+                                alt={photo.caption ?? entry.title}
+                                loading="lazy"
+                                decoding="async"
+                                draggable={false}
+                                className={`h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.04] ${
+                                  photo.objectPosition === 'top'
+                                    ? 'object-[50%_20%]'
+                                    : 'object-center'
+                                }`}
+                              />
+                              <div
+                                aria-hidden="true"
+                                data-image-shield
+                                className="absolute inset-0"
+                              />
+                              {photo.label &&
+                                entry.photos &&
+                                entry.photos.length > 1 && (
+                                  <span className="pointer-events-none absolute bottom-1 left-1 rounded bg-botanical-950/75 px-1 py-0.5 font-mono text-[9px] font-medium leading-none text-ivory backdrop-blur-xs">
+                                    {photo.label}
+                                  </span>
+                                )}
+                              <span className="pointer-events-none absolute right-1 bottom-1 inline-flex h-5 w-5 items-center justify-center rounded bg-botanical-950/70 text-ivory opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                                <Maximize2
+                                  className="h-2.5 w-2.5"
+                                  aria-hidden="true"
+                                />
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      )}
                     </div>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ol>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
 
           {/* Compact 1-line Tools & Software strip */}
           <div className="mt-8 flex flex-col gap-1.5 text-xs sm:flex-row sm:items-baseline sm:gap-4">
@@ -293,7 +499,11 @@ export function AcademicSection() {
                 draggable={false}
                 className="max-h-[70vh] w-full object-contain"
               />
-              <div aria-hidden="true" data-image-shield className="absolute inset-0" />
+              <div
+                aria-hidden="true"
+                data-image-shield
+                className="absolute inset-0"
+              />
             </div>
             {selectedPhoto.caption && (
               <p className="border-t border-linen px-5 py-3.5 text-sm text-ink-muted dark:border-botanical-700 dark:text-ivory-muted sm:px-6">
