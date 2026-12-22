@@ -5,7 +5,6 @@ import { CvPreviewModal } from './components/CvPreviewModal';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
-import { PhenotypingStrip } from './components/PhenotypingStrip';
 import { PublicationsSection } from './components/PublicationsSection';
 import { ResearchThemes } from './components/ResearchThemes';
 import { RootAnatomyPlayground } from './components/RootAnatomyPlayground';
@@ -78,7 +77,6 @@ export default function App() {
       <main>
         <Hero onOpenCvPreview={() => setCvModalOpen(true)} />
         <AboutSection metrics={metrics} />
-        <PhenotypingStrip />
         <RootAnatomyPlayground />
         <ResearchThemes onJumpToPublications={handleJumpToPublications} />
         <PublicationsSection

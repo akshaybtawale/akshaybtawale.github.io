@@ -29,7 +29,6 @@ export interface Publication {
 export type ProjectFigureKind =
   | 'anatomy-allometry'
   | 'thermal-time'
-  | 'root-plasticity'
   | 'ancestral-spike';
 
 export interface ProjectPaperLink {
@@ -168,27 +167,6 @@ export const projectStories: ProjectStory[] = [
         label: 'Follow-up manuscript',
         tag: 'Submitted',
         filterCategory: 'submitted',
-      },
-    ],
-  },
-  {
-    id: 'plasticity-yield-stability',
-    statusLabel: 'PhD project · Collaborative',
-    featured: true,
-    title: 'Root plasticity & yield stability',
-    question:
-      'When does root phenotypic plasticity stabilize grain yield across environments, rather than merely reflecting stress sensitivity?',
-    approach:
-      'Multi-environment root–shoot trait integration paired with multivariate PCA (FactoMineR) and mixed-effects yield-stability modeling in R.',
-    finding:
-      'Plasticity improves yield stability when directed toward an adaptive integrated phenotype rather than isolated, uncoordinated trait shifts.',
-    figureKind: 'root-plasticity',
-    figureCaption: 'Directional schematic · integrated vs. isolated trait response',
-    paperLinks: [
-      {
-        label: 'bioRxiv 2026.08.10.744026',
-        href: 'https://doi.org/10.64898/2026.08.10.744026',
-        tag: 'Preprint',
       },
     ],
   },

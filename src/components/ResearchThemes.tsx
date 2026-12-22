@@ -140,54 +140,6 @@ function ProjectFigure({
           </svg>
         )}
 
-        {kind === 'root-plasticity' && (
-          <svg
-            viewBox="0 0 280 140"
-            className="h-full w-full max-w-[260px]"
-            fill="none"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            {/* Stability band */}
-            <rect
-              x="28"
-              y="44"
-              width="224"
-              height="34"
-              rx="6"
-              stroke="none"
-              className="fill-forest/10 dark:fill-wheat-light/10"
-            />
-            <line x1="28" y1="61" x2="252" y2="61" strokeWidth="1" strokeDasharray="3 3" opacity="0.45" />
-            {/* Integrated phenotype (stable) */}
-            <path
-              d="M32 63 C82 54, 132 68, 182 58 C212 52, 232 60, 248 56"
-              strokeWidth="2"
-              opacity="0.95"
-            />
-            {/* Uncoordinated plasticity (volatile) */}
-            <path
-              d="M32 76 L72 34 L118 96 L166 28 L212 102 L248 70"
-              strokeWidth="1.3"
-              strokeDasharray="4 3"
-              opacity="0.55"
-            />
-            <circle cx="32" cy="63" r="3" fill="currentColor" stroke="none" />
-            <circle cx="248" cy="56" r="3" fill="currentColor" stroke="none" />
-            <text
-              x="248"
-              y="122"
-              textAnchor="end"
-              className="fill-ink-muted font-mono text-[10px] dark:fill-ivory-muted"
-              stroke="none"
-            >
-              Environments · yield stability band
-            </text>
-          </svg>
-        )}
-
         {kind === 'ancestral-spike' && (
           <svg
             viewBox="0 0 280 140"
@@ -324,8 +276,8 @@ export function ResearchThemes({ onJumpToPublications }: ResearchThemesProps) {
           </p>
         </div>
 
-        {/* 3 Featured PhD Project Stories */}
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        {/* 2 Featured PhD Project Stories */}
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
           {featuredStories.map((story) => (
             <article
               key={story.id}
