@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ChevronLeft,
   ChevronRight,
@@ -52,11 +52,49 @@ export function LabPhotoBunch({ photos }: LabPhotoBunchProps) {
   const [activeFilter, setActiveFilter] = useState<FilterOption>('all');
   const [layoutMode, setLayoutMode] = useState<'bunch' | 'grid'>('bunch');
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [colCount, setColCount] = useState<number>(4);
+
+  // Use real column stacks instead of CSS multi-column (`columns-*`) to prevent
+  // Safari/WebKit from slicing or misplacing rotated/transformed cards across breaks.
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const xl = window.matchMedia('(min-width: 1280px)');
+    const lg = window.matchMedia('(min-width: 1024px)');
+    const sm = window.matchMedia('(min-width: 640px)');
+    const sync = () => {
+      if (xl.matches) setColCount(4);
+      else if (lg.matches) setColCount(3);
+      else if (sm.matches) setColCount(2);
+      else setColCount(1);
+    };
+    sync();
+    xl.addEventListener('change', sync);
+    lg.addEventListener('change', sync);
+    sm.addEventListener('change', sync);
+    return () => {
+      xl.removeEventListener('change', sync);
+      lg.removeEventListener('change', sync);
+      sm.removeEventListener('change', sync);
+    };
+  }, []);
 
   const filteredPhotos = useMemo(() => {
     if (activeFilter === 'all') return photos;
     return photos.filter((photo) => photo.category === activeFilter);
   }, [activeFilter, photos]);
+
+  // Chunk filtered photos into balanced column buckets while keeping original indices
+  const columns = useMemo(() => {
+    const safeCols = Math.max(1, Math.min(colCount, filteredPhotos.length || 1));
+    const buckets: Array<Array<{ photo: LabPhotoItem; index: number }>> =
+      Array.from({ length: safeCols }, () => []);
+    const chunkSize = Math.ceil(filteredPhotos.length / safeCols);
+    filteredPhotos.forEach((photo, index) => {
+      const col = Math.min(safeCols - 1, Math.floor(index / chunkSize));
+      buckets[col].push({ photo, index });
+    });
+    return buckets;
+  }, [colCount, filteredPhotos]);
 
   const counts = useMemo(() => {
     const map: Record<FilterOption, number> = {
@@ -195,72 +233,110 @@ export function LabPhotoBunch({ photos }: LabPhotoBunchProps) {
         </div>
       </div>
 
-      {/* Editorial Masonry Photo Bunch */}
-      <div
-        className={`mt-9 columns-1 sm:columns-2 lg:columns-3 xl:columns-4 ${
-          layoutMode === 'bunch'
-            ? 'gap-5 sm:gap-6 px-1 sm:px-2'
-            : 'gap-4'
-        }`}
-      >
-        {filteredPhotos.map((photo, index) => {
-          const tiltClass =
-            layoutMode === 'bunch'
-              ? TILT_CLASSES[index % TILT_CLASSES.length]
-              : 'rotate-0 translate-y-0';
-          const objectPos = OBJECT_POS_CLASSES[photo.objectPosition ?? 'center'];
+      {/* Editorial Masonry Photo Bunch (real columns for Safari stability) / Neat CSS Grid */}
+      {layoutMode === 'bunch' ? (
+        <div
+          className="mt-9 grid grid-cols-1 items-start gap-5 px-1 sm:grid-cols-2 sm:gap-6 sm:px-2 lg:grid-cols-3 xl:grid-cols-4"
+        >
+          {columns.map((bucket, colIdx) => (
+            <div key={colIdx} className="flex min-w-0 flex-col gap-6 sm:gap-7">
+              {bucket.map(({ photo, index }) => {
+                const tiltClass = TILT_CLASSES[index % TILT_CLASSES.length];
+                const objectPos =
+                  OBJECT_POS_CLASSES[photo.objectPosition ?? 'center'];
 
-          return (
-            <figure
-              key={photo.id}
-              className={`break-inside-avoid transition-all duration-300 ease-out ${
-                layoutMode === 'bunch'
-                  ? `relative mb-6 sm:mb-7 hover:z-20 ${tiltClass} hover:translate-y-0 hover:rotate-0 hover:scale-[1.02]`
-                  : 'mb-4'
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => setActiveIndex(index)}
-                className={`group block w-full cursor-zoom-in text-left transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest dark:focus-visible:outline-wheat-light ${
-                  layoutMode === 'bunch'
-                    ? 'rounded-sm border border-linen/90 bg-white p-2 pb-3 shadow-[0_10px_28px_-14px_rgba(24,42,35,0.28)] hover:shadow-[0_20px_38px_-16px_rgba(24,42,35,0.38)] dark:border-botanical-700/90 dark:bg-botanical-900 dark:shadow-[0_12px_28px_-14px_rgba(0,0,0,0.65)]'
-                    : 'overflow-hidden rounded-xl border border-linen bg-white/80 p-1.5 shadow-xs hover:border-forest/40 dark:border-botanical-700 dark:bg-botanical-900/70 dark:hover:border-wheat-light/40'
-                }`}
-              >
-                <div
-                  className={`relative w-full overflow-hidden bg-parchment/80 dark:bg-botanical-950 ${
-                    layoutMode === 'bunch' ? 'rounded-[2px]' : 'rounded-lg'
-                  } ${ASPECT_CLASSES[photo.aspect]}`}
+                return (
+                  <figure
+                    key={photo.id}
+                    className={`relative min-w-0 transition-transform duration-300 ease-out hover:z-20 ${tiltClass} hover:translate-y-0 hover:rotate-0 hover:scale-[1.02]`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setActiveIndex(index)}
+                      className="group block w-full cursor-zoom-in rounded-sm border border-linen/90 bg-white p-2 pb-3 text-left shadow-[0_10px_28px_-14px_rgba(24,42,35,0.28)] transition-shadow duration-300 hover:shadow-[0_20px_38px_-16px_rgba(24,42,35,0.38)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest dark:border-botanical-700/90 dark:bg-botanical-900 dark:shadow-[0_12px_28px_-14px_rgba(0,0,0,0.65)] dark:focus-visible:outline-wheat-light"
+                    >
+                      <div
+                        className={`relative w-full overflow-hidden rounded-[2px] bg-parchment/80 dark:bg-botanical-950 ${ASPECT_CLASSES[photo.aspect]}`}
+                      >
+                        <img
+                          src={photo.thumbUrl ?? photo.url}
+                          alt={photo.caption}
+                          loading="lazy"
+                          draggable={false}
+                          className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] ${objectPos}`}
+                        />
+                        <div
+                          aria-hidden="true"
+                          data-image-shield
+                          className="absolute inset-0"
+                        />
+                        <span className="pointer-events-none absolute right-2 bottom-2 inline-flex h-7 w-7 items-center justify-center rounded-md bg-botanical-950/70 text-ivory opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                          <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        </span>
+                      </div>
+
+                      <figcaption className="mt-2.5 flex items-baseline justify-between gap-2 px-0.5">
+                        <span className="truncate font-serif text-[0.95rem] font-medium leading-tight text-ink dark:text-ivory">
+                          {photo.title}
+                        </span>
+                        <span className="shrink-0 font-mono text-[10px] tracking-wide text-ink-muted/85 uppercase dark:text-ivory-muted/80">
+                          {photo.categoryLabel}
+                        </span>
+                        <span className="sr-only"> — open full size</span>
+                      </figcaption>
+                    </button>
+                  </figure>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="mt-9 grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {filteredPhotos.map((photo, index) => {
+            const objectPos =
+              OBJECT_POS_CLASSES[photo.objectPosition ?? 'center'];
+
+            return (
+              <figure key={photo.id} className="min-w-0">
+                <button
+                  type="button"
+                  onClick={() => setActiveIndex(index)}
+                  className="group block w-full cursor-zoom-in overflow-hidden rounded-xl border border-linen bg-white/80 p-1.5 text-left shadow-xs transition-colors duration-200 hover:border-forest/40 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest dark:border-botanical-700 dark:bg-botanical-900/70 dark:hover:border-wheat-light/40 dark:focus-visible:outline-wheat-light"
                 >
-                  <img
-                    src={photo.thumbUrl ?? photo.url}
-                    alt={photo.caption}
-                    loading="lazy"
-                    decoding="async"
-                    draggable={false}
-                    className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] ${objectPos}`}
-                  />
-                  <div aria-hidden="true" data-image-shield className="absolute inset-0" />
-                  <span className="pointer-events-none absolute right-2 bottom-2 inline-flex h-7 w-7 items-center justify-center rounded-md bg-botanical-950/70 text-ivory opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-                    <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
-                </div>
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-parchment/80 dark:bg-botanical-950">
+                    <img
+                      src={photo.thumbUrl ?? photo.url}
+                      alt={photo.caption}
+                      loading="lazy"
+                      draggable={false}
+                      className={`h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] ${objectPos}`}
+                    />
+                    <div
+                      aria-hidden="true"
+                      data-image-shield
+                      className="absolute inset-0"
+                    />
+                    <span className="pointer-events-none absolute right-2 bottom-2 inline-flex h-7 w-7 items-center justify-center rounded-md bg-botanical-950/70 text-ivory opacity-0 backdrop-blur-xs transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
+                      <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                  </div>
 
-                <figcaption className="mt-2.5 flex items-baseline justify-between gap-2 px-0.5">
-                  <span className="truncate font-serif text-[0.95rem] font-medium leading-tight text-ink dark:text-ivory">
-                    {photo.title}
-                  </span>
-                  <span className="shrink-0 font-mono text-[10px] tracking-wide text-ink-muted/85 uppercase dark:text-ivory-muted/80">
-                    {photo.categoryLabel}
-                  </span>
-                  <span className="sr-only"> — open full size</span>
-                </figcaption>
-              </button>
-            </figure>
-          );
-        })}
-      </div>
+                  <figcaption className="mt-2.5 flex items-baseline justify-between gap-2 px-0.5 pb-1">
+                    <span className="truncate font-serif text-[0.95rem] font-medium leading-tight text-ink dark:text-ivory">
+                      {photo.title}
+                    </span>
+                    <span className="shrink-0 font-mono text-[10px] tracking-wide text-ink-muted/85 uppercase dark:text-ivory-muted/80">
+                      {photo.categoryLabel}
+                    </span>
+                    <span className="sr-only"> — open full size</span>
+                  </figcaption>
+                </button>
+              </figure>
+            );
+          })}
+        </div>
+      )}
 
       {/* Keyboard-Navigable Fullscreen Lightbox */}
       {activePhoto && activeIndex !== null && (
