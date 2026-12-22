@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { Download, ExternalLink, X } from 'lucide-react';
-import { CV_PDF_URL, profile } from '../data/portfolio';
+import { CV_LAST_UPDATED, CV_PDF_URL, profile } from '../data/portfolio';
 import { useModalFocus } from '../utils/useModalFocus';
 
 interface CvPreviewModalProps {
@@ -36,7 +36,7 @@ export function CvPreviewModal({ open, onClose }: CvPreviewModalProps) {
               {profile.fullName} — Curriculum Vitae
             </h2>
             <p className="text-xs text-ink-muted dark:text-ivory-muted">
-              Updated December 2026 · PDF Document
+              Updated {CV_LAST_UPDATED} · PDF Document
             </p>
           </div>
 
@@ -73,7 +73,7 @@ export function CvPreviewModal({ open, onClose }: CvPreviewModalProps) {
         <div className="relative flex-1 bg-parchment/50 dark:bg-botanical-950">
           <iframe
             src={CV_PDF_URL}
-            title="Akshay Babasaheb Tawale CV (December 2026)"
+            title={`${profile.fullName} CV (${CV_LAST_UPDATED})`}
             tabIndex={-1}
             className="h-full w-full border-0"
           />

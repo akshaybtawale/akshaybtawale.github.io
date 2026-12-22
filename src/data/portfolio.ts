@@ -1,4 +1,6 @@
 export const CV_PDF_URL = `${import.meta.env.BASE_URL}assets/aistudio/Akshay_B_Tawale_CV.pdf`;
+export const SITE_LAST_UPDATED = 'December 2026';
+export const CV_LAST_UPDATED = 'December 2026';
 
 export const PROFILE_PHOTO_URL = `${import.meta.env.BASE_URL}assets/aistudio/IMG_2877_Copy_Copy_b6ed580e.jpg`;
 

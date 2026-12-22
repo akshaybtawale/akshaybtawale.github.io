@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowUp, Check, Copy, ExternalLink, FileText, Mail } from 'lucide-react';
-import { profile } from '../data/portfolio';
+import { profile, SITE_LAST_UPDATED } from '../data/portfolio';
 import { copyToClipboard } from '../utils/clipboard';
 
 interface FooterProps {
@@ -143,6 +143,10 @@ export function Footer({
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-6 text-xs text-ivory/75 sm:flex-row sm:items-center">
           <p>
             &copy; {new Date().getFullYear()} {profile.fullName}
+            <span aria-hidden="true" className="mx-2 text-ivory/40">
+              ·
+            </span>
+            Last updated {SITE_LAST_UPDATED}
           </p>
 
           <a
