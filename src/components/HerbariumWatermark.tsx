@@ -8,7 +8,7 @@ export function HerbariumWatermark() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute top-1/2 -right-28 hidden h-[520px] w-[320px] -translate-y-1/2 overflow-visible opacity-[0.4] dark:opacity-[0.36] sm:block lg:-right-40 lg:h-[560px] lg:w-[360px] xl:-right-40"
+      className="pointer-events-none absolute top-1/2 -right-[112px] block h-[300px] w-[210px] -translate-y-1/2 overflow-visible opacity-[0.38] dark:opacity-[0.34] sm:-right-28 sm:h-[520px] sm:w-[320px] sm:opacity-[0.4] sm:dark:opacity-[0.36] lg:-right-40 lg:h-[560px] lg:w-[360px] xl:-right-40"
     >
       <svg
         viewBox="0 0 360 540"
