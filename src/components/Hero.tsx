@@ -59,7 +59,7 @@ export function Hero({ onOpenCvPreview }: HeroProps) {
                 <button
                   type="button"
                   onClick={onOpenCvPreview}
-                  className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap rounded-lg border border-linen bg-white/90 px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-forest/50 hover:text-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest dark:border-botanical-700 dark:bg-botanical-900/90 dark:text-ivory dark:hover:border-wheat-light/60 dark:hover:text-wheat-light"
+                  className="hidden min-h-11 items-center gap-2 whitespace-nowrap rounded-lg border border-linen bg-white/90 px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-forest/50 hover:text-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest dark:border-botanical-700 dark:bg-botanical-900/90 dark:text-ivory dark:hover:border-wheat-light/60 dark:hover:text-wheat-light sm:inline-flex"
                 >
                   <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
                   Preview CV
