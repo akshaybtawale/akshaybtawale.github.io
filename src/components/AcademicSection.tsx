@@ -143,7 +143,18 @@ export function AcademicSection() {
                 >
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-medium leading-snug text-ink dark:text-ivory">
-                      {entry.title}
+                      {entry.titleUrl ? (
+                        <a
+                          href={entry.titleUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline decoration-linen underline-offset-4 transition-colors hover:text-forest hover:decoration-forest dark:decoration-botanical-700 dark:hover:text-wheat-light dark:hover:decoration-wheat-light"
+                        >
+                          {entry.title}
+                        </a>
+                      ) : (
+                        entry.title
+                      )}
                       <span className="mx-1.5 font-normal text-ink-muted/70 dark:text-ivory-muted/60">
                         ·
                       </span>

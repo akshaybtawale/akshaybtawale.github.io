@@ -72,6 +72,7 @@ export interface TimelineEntry {
   category: TimelineCategory;
   kindLabel: string;
   title: string;
+  titleUrl?: string;
   place: string;
   placeUrl?: string;
   detail?: string;
@@ -489,6 +490,7 @@ export const timelineItems: TimelineEntry[] = [
     category: 'honors',
     kindLabel: 'Award',
     title: 'Gold Medal — iGEM Competition (Undergraduate Category)',
+    titleUrl: 'https://2021.igem.org/Team:IISER-Tirupati_India/Awards',
     place: 'iGEM Foundation · Cambridge, MA, USA',
   },
   {
