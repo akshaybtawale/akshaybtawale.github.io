@@ -222,7 +222,6 @@ export function LabPhotoBunch({ photos }: LabPhotoBunchProps) {
               <button
                 type="button"
                 onClick={() => setActiveIndex(index)}
-                aria-label={`Open photo: ${photo.title}`}
                 className={`group block w-full cursor-zoom-in text-left transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest dark:focus-visible:outline-wheat-light ${
                   layoutMode === 'bunch'
                     ? 'rounded-sm border border-linen/90 bg-white p-2 pb-3 shadow-[0_10px_28px_-14px_rgba(24,42,35,0.28)] hover:shadow-[0_20px_38px_-16px_rgba(24,42,35,0.38)] dark:border-botanical-700/90 dark:bg-botanical-900 dark:shadow-[0_12px_28px_-14px_rgba(0,0,0,0.65)]'
@@ -255,6 +254,7 @@ export function LabPhotoBunch({ photos }: LabPhotoBunchProps) {
                   <span className="shrink-0 font-mono text-[10px] tracking-wide text-ink-muted/85 uppercase dark:text-ivory-muted/80">
                     {photo.categoryLabel}
                   </span>
+                  <span className="sr-only"> — open full size</span>
                 </figcaption>
               </button>
             </figure>

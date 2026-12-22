@@ -212,7 +212,7 @@ function NodalArchitectureSchematic({
         <svg
           viewBox="0 0 220 310"
           className="h-auto w-full max-w-[260px]"
-          role="img"
+          role="group"
           aria-label={`Wheat crown root architecture schematic highlighting main-culm nodal position ${activeProfile.label} (${activeProfile.position}) with 2 cm excision point`}
         >
           <defs>
