@@ -39,9 +39,9 @@ function LateralBranch({
 }) {
   return (
     <svg
-      viewBox="0 0 40 36"
+      viewBox="0 0 54 38"
       aria-hidden="true"
-      className={`pointer-events-none absolute top-1/2 -left-10 h-9 w-10 -translate-y-1/2 overflow-visible ${
+      className={`pointer-events-none absolute top-1/2 -left-10 h-[38px] w-[54px] -translate-y-1/2 overflow-visible sm:-left-14 sm:w-14 ${
         isCurrent
           ? 'text-wheat dark:text-wheat-light'
           : 'text-forest dark:text-wheat-light'
@@ -51,48 +51,73 @@ function LateralBranch({
       strokeLinecap="round"
       strokeLinejoin="round"
     >
-      {/* Subtle node junction centered exactly on the primary taproot (x=10) */}
+      {/* Subtle emergence node centered strictly on the primary root (x=10) */}
       <circle
         cx="10"
-        cy="18"
-        r={isCurrent ? 3.5 : 2.5}
+        cy="17"
+        r={isCurrent ? 3.2 : 2.3}
         fill="currentColor"
         stroke="none"
-        className={`origin-[10px_18px] transition-all duration-500 ${
+        className={`origin-[10px_17px] transition-all duration-500 ${
           reached ? 'scale-100 opacity-100' : 'scale-75 opacity-25'
         }`}
       />
 
-      {/* Curved lateral root branch */}
+      {/* Curved gravitropic lateral root branch (longer on desktop) */}
       <path
         d={
           isCurrent
-            ? 'M10 18 C17 18, 22 14, 34 15'
-            : 'M10 18 C18 18, 24 20, 34 19'
+            ? 'M10 17 C20 17, 29 21, 47 18'
+            : 'M10 17 C19 17, 28 24, 46 22'
         }
-        strokeWidth={isCurrent ? '1.8' : '1.35'}
+        strokeWidth={isCurrent ? '1.75' : '1.3'}
         strokeDasharray={isUpcoming ? '2.5 3.5' : undefined}
-        className={`transition-opacity duration-500 ${
-          reached ? (isUpcoming ? 'opacity-65' : 'opacity-85') : 'opacity-20'
+        className={`hidden transition-opacity duration-500 sm:block ${
+          reached
+            ? isUpcoming
+              ? 'opacity-65'
+              : 'opacity-85'
+            : isUpcoming
+              ? 'opacity-45'
+              : 'opacity-20'
+        }`}
+      />
+      <path
+        d={
+          isCurrent
+            ? 'M10 17 C17 17, 23 20, 35 18'
+            : 'M10 17 C17 17, 23 22, 34 21'
+        }
+        strokeWidth={isCurrent ? '1.75' : '1.3'}
+        strokeDasharray={isUpcoming ? '2.5 3.5' : undefined}
+        className={`block transition-opacity duration-500 sm:hidden ${
+          reached
+            ? isUpcoming
+              ? 'opacity-65'
+              : 'opacity-85'
+            : isUpcoming
+              ? 'opacity-45'
+              : 'opacity-20'
         }`}
       />
 
-      {/* Fine secondary root hairs on the current PhD milestone */}
+      {/* Fine root hairs forming the root-hair zone behind the active tip */}
       {isCurrent && (
         <g
           strokeWidth="0.9"
           className={`transition-opacity duration-700 delay-150 ${
-            reached ? 'opacity-80' : 'opacity-0'
+            reached ? 'opacity-85' : 'opacity-0'
           }`}
         >
-          <path d="M15 16.5 L17 10.5" />
-          <path d="M19 15.8 L22 9.5" />
-          <path d="M24 14.8 L27.5 8.5" />
-          <path d="M29 14.6 L32 9.5" />
-          <path d="M16 18.2 L18.5 23.5" />
-          <path d="M21.5 17 L24 23" />
-          <path d="M26.5 16.2 L29.5 22.2" />
-          <path d="M31.5 16 L34.5 21" />
+          <path d="M16 17.5 L18 11" />
+          <path d="M20.5 18.2 L23 11.5" />
+          <path d="M25.5 18.8 L28.5 12" />
+          <path d="M30.5 19 L33.5 12.5" />
+          <path d="M17.5 19 L20 24.5" />
+          <path d="M22.5 19.6 L25 25.5" />
+          <path d="M28 20 L31 26" />
+          <path d="M34 19.5 L37 25" className="hidden sm:block" />
+          <path d="M39.5 19 L42.5 24" className="hidden sm:block" />
         </g>
       )}
     </svg>
@@ -175,6 +200,16 @@ export function AcademicSection() {
     return timelineItems.filter((item) => item.category === activeFilter);
   }, [activeFilter]);
 
+  // If the final entry is an upcoming milestone (Sep 2027), stop the solid growing
+  // primary root right before it so future milestones read as unemerged laterals.
+  const hasTrailingUpcoming = Boolean(
+    visibleItems.length > 1 && visibleItems[visibleItems.length - 1].upcoming
+  );
+  const maxActiveProgress = hasTrailingUpcoming
+    ? (visibleItems.length - 0.9) / visibleItems.length
+    : 1;
+  const tipProgress = Math.min(effectiveProgress, maxActiveProgress);
+
   const counts = useMemo(() => {
     const map: Record<FilterOption, number> = {
       all: timelineItems.length,
@@ -246,13 +281,13 @@ export function AcademicSection() {
             </div>
           </div>
 
-          <div className="relative pl-10">
-            {/* Primary Root Track & Scroll-Driven Taproot */}
+          <div className="relative pl-10 sm:pl-14">
+            {/* Primary Root Track & Scroll-Driven Tapered Seminal/Primary Root */}
             <div
               aria-hidden="true"
               className="pointer-events-none absolute top-0 bottom-0 left-0 w-5"
             >
-              {/* Faint archival guide path */}
+              {/* Faint archival guide path (solid through realized, dashed into future) */}
               <svg
                 viewBox="0 0 20 1000"
                 preserveAspectRatio="none"
@@ -265,38 +300,41 @@ export function AcademicSection() {
                   d="M10 0 C9.4 125, 10.6 250, 10 375 C9.4 500, 10.6 625, 10 750 C9.4 875, 10.6 940, 10 1000"
                   strokeWidth="1.2"
                   opacity="0.16"
+                  strokeDasharray={hasTrailingUpcoming ? '4 5' : undefined}
                   vectorEffect="non-scaling-stroke"
                 />
               </svg>
 
-              {/* Growing primary root clipped strictly to the exact same % as the tip dot */}
+              {/* Tapered growing primary root clipped to the exact same % as the root cap */}
               <svg
                 viewBox="0 0 20 1000"
                 preserveAspectRatio="none"
                 className="absolute inset-0 h-full w-full text-forest dark:text-wheat-light"
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
                 style={{
-                  clipPath: `inset(0 0 ${(1 - effectiveProgress) * 100}% 0)`,
+                  clipPath: `inset(0 0 ${(1 - tipProgress) * 100}% 0)`,
                 }}
               >
                 <path
-                  d="M10 0 C9.4 125, 10.6 250, 10 375 C9.4 500, 10.6 625, 10 750 C9.4 875, 10.6 940, 10 1000"
-                  strokeWidth="2.1"
-                  opacity="0.88"
-                  vectorEffect="non-scaling-stroke"
+                  d="M7.6 0 Q8.4 300 8.9 620 T9.3 1000 L10.7 1000 Q11.1 620 11.6 300 T12.4 0 Z"
+                  fill="currentColor"
+                  opacity="0.86"
                 />
               </svg>
 
-              {/* Subtle root cap / growing tip */}
-              <span
-                className="absolute left-[10px] h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-forest shadow-[0_0_0_3px_rgba(31,78,61,0.16)] transition-opacity duration-200 dark:bg-wheat-light dark:shadow-[0_0_0_3px_rgba(226,184,94,0.2)]"
+              {/* Pointed botanical root cap (calyptra) locked to tipProgress */}
+              <svg
+                viewBox="0 0 12 16"
+                className="absolute left-[10px] h-4 w-3 -translate-x-1/2 -translate-y-[3px] text-forest transition-opacity duration-200 dark:text-wheat-light"
                 style={{
-                  top: `${effectiveProgress * 100}%`,
-                  opacity: effectiveProgress > 0.01 ? 1 : 0,
+                  top: `${tipProgress * 100}%`,
+                  opacity: tipProgress > 0.01 ? 1 : 0,
                 }}
-              />
+              >
+                <path
+                  d="M6 15 C3.2 12 2.2 7.5 3.6 3.5 C4.3 1.8 5.2 1 6 1 C6.8 1 7.7 1.8 8.4 3.5 C9.8 7.5 8.8 12 6 15 Z"
+                  fill="currentColor"
+                />
+              </svg>
             </div>
 
             <ol
@@ -308,7 +346,9 @@ export function AcademicSection() {
                   visibleItems.length > 1
                     ? (idx + 0.35) / visibleItems.length
                     : 0.1;
-                const reached = effectiveProgress >= threshold;
+                const reached = entry.upcoming
+                  ? false
+                  : tipProgress >= threshold;
                 const isCurrent = entry.id === 'phd-ipk';
 
                 return (
