@@ -1,13 +1,9 @@
 import { useState } from 'react';
-import { ArrowRight, ExternalLink, FileText, Mail } from 'lucide-react';
+import { ArrowRight, ExternalLink, Mail } from 'lucide-react';
 import { PROFILE_PHOTO_URL, profile } from '../data/portfolio';
 import { HerbariumWatermark } from './HerbariumWatermark';
 
-interface HeroProps {
-  onOpenCvPreview: () => void;
-}
-
-export function Hero({ onOpenCvPreview }: HeroProps) {
+export function Hero() {
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
@@ -46,7 +42,7 @@ export function Hero({ onOpenCvPreview }: HeroProps) {
                 {profile.tagline}
               </p>
 
-              {/* Primary CTA & Quiet Secondary Action */}
+              {/* Primary CTA */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
                   href="#publications"
@@ -55,19 +51,10 @@ export function Hero({ onOpenCvPreview }: HeroProps) {
                   View Publications
                   <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </a>
-
-                <button
-                  type="button"
-                  onClick={onOpenCvPreview}
-                  className="hidden min-h-11 items-center gap-2 whitespace-nowrap rounded-lg border border-linen bg-white/90 px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-forest/50 hover:text-forest focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest dark:border-botanical-700 dark:bg-botanical-900/90 dark:text-ivory dark:hover:border-wheat-light/60 dark:hover:text-wheat-light sm:inline-flex"
-                >
-                  <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  Preview CV
-                </button>
               </div>
             </div>
 
-            {/* Quiet Unboxed Academic Profile Links & Theme Toggle */}
+            {/* Quiet Unboxed Academic Profile Links */}
             <div className="mt-10 flex flex-wrap items-center justify-between gap-x-5 gap-y-3 border-t border-linen pt-5 text-sm dark:border-botanical-800">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-ink-muted dark:text-ivory-muted">
                 <a

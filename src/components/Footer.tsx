@@ -1,18 +1,14 @@
 import { useState } from 'react';
-import { ArrowUp, Check, Copy, ExternalLink, FileText, Mail, Moon, Sun } from 'lucide-react';
+import { ArrowUp, Check, Copy, ExternalLink, FileText, Mail } from 'lucide-react';
 import { profile } from '../data/portfolio';
 import { copyToClipboard } from '../utils/clipboard';
 
 interface FooterProps {
-  isDark: boolean;
-  onToggleTheme: () => void;
   onOpenCvPreview: () => void;
   onNotify: (message: string) => void;
 }
 
 export function Footer({
-  isDark,
-  onToggleTheme,
   onOpenCvPreview,
   onNotify,
 }: FooterProps) {
@@ -149,33 +145,13 @@ export function Footer({
             &copy; {new Date().getFullYear()} {profile.fullName}
           </p>
 
-          <div className="flex items-center gap-6">
-            <button
-              type="button"
-              onClick={onToggleTheme}
-              className="inline-flex items-center gap-1.5 whitespace-nowrap transition-colors hover:text-wheat-light"
-            >
-              {isDark ? (
-                <>
-                  <Sun className="h-3.5 w-3.5" aria-hidden="true" />
-                  Light mode
-                </>
-              ) : (
-                <>
-                  <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-                  Dark mode
-                </>
-              )}
-            </button>
-
-            <a
-              href="#top"
-              className="inline-flex items-center gap-1 whitespace-nowrap transition-colors hover:text-wheat-light"
-            >
-              Back to top
-              <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
-          </div>
+          <a
+            href="#top"
+            className="inline-flex items-center gap-1 whitespace-nowrap transition-colors hover:text-wheat-light"
+          >
+            Back to top
+            <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </footer>

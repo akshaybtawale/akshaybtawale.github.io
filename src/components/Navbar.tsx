@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Download, FileText, Menu, Moon, Sun, X } from 'lucide-react';
-import { CV_PDF_URL, profile } from '../data/portfolio';
+import { FileText, Menu, Moon, Sun, X } from 'lucide-react';
+import { profile } from '../data/portfolio';
 
 const navLinks = [
   { href: '#about', label: 'About' },
@@ -50,7 +50,7 @@ export function Navbar({
           ))}
         </nav>
 
-        {/* Zone 3: Theme toggle (sm+), CV action (Preview on mobile, Download on sm+), mobile menu */}
+        {/* Zone 3: Theme toggle (sm+), Preview CV, mobile menu */}
         <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
@@ -66,25 +66,15 @@ export function Navbar({
             )}
           </button>
 
-          {/* Mobile: Preview CV only (download lives inside the preview modal) */}
+          {/* Preview CV (download & open-in-tab live inside the preview modal) */}
           <button
             type="button"
             onClick={onOpenCvPreview}
-            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-forest px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-forest-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest dark:bg-wheat-bright dark:text-botanical-950 dark:hover:bg-wheat-light dark:focus-visible:outline-wheat-light sm:hidden"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-forest px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-forest-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest dark:bg-wheat-bright dark:text-botanical-950 dark:hover:bg-wheat-light dark:focus-visible:outline-wheat-light sm:gap-2 sm:px-4 sm:text-sm"
           >
             <FileText className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             Preview CV
           </button>
-
-          {/* Tablet / Desktop: Direct Download CV */}
-          <a
-            href={CV_PDF_URL}
-            download="Akshay_B_Tawale_CV.pdf"
-            className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-lg bg-forest px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-forest-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest dark:bg-wheat-bright dark:text-botanical-950 dark:hover:bg-wheat-light dark:focus-visible:outline-wheat-light sm:inline-flex"
-          >
-            <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            Download CV
-          </a>
 
           <button
             type="button"

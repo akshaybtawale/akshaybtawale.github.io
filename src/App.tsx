@@ -75,7 +75,7 @@ export default function App() {
       />
 
       <main>
-        <Hero onOpenCvPreview={() => setCvModalOpen(true)} />
+        <Hero />
         <AboutSection metrics={metrics} />
         <ResearchThemes onJumpToPublications={handleJumpToPublications} />
         <RootAnatomyPlayground />
@@ -89,8 +89,6 @@ export default function App() {
       </main>
 
       <Footer
-        isDark={isDark}
-        onToggleTheme={handleToggleTheme}
         onOpenCvPreview={() => setCvModalOpen(true)}
         onNotify={handleNotify}
       />
