@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUp, Check, Copy, FileText, Mail, Moon, Sun } from 'lucide-react';
+import { ArrowUp, Check, Copy, ExternalLink, FileText, Mail, Moon, Sun } from 'lucide-react';
 import { profile } from '../data/portfolio';
 import { copyToClipboard } from '../utils/clipboard';
 
@@ -84,12 +84,31 @@ export function Footer({
                 <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
                 Preview CV
               </button>
+
+              <a
+                href={profile.links.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap px-2 text-sm font-medium text-ivory/85 underline decoration-white/30 underline-offset-4 transition-colors hover:text-wheat-light hover:decoration-wheat-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wheat-light"
+              >
+                Message on LinkedIn
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </a>
             </div>
           </div>
 
           <div className="space-y-4 text-sm text-ivory/80 md:col-span-5 md:text-right">
             <div>
-              <p className="font-medium text-white">{profile.instituteFull}</p>
+              <p className="font-medium text-white">
+                <a
+                  href={profile.externalLinks.ipk}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-white/25 underline-offset-4 transition-colors hover:text-wheat-light hover:decoration-wheat-light"
+                >
+                  {profile.instituteFull}
+                </a>
+              </p>
               <p className="mt-1">{profile.address}</p>
               <p className="mt-1 font-mono text-xs text-wheat-light">
                 {profile.email}
@@ -97,8 +116,27 @@ export function Footer({
             </div>
 
             <div className="border-t border-white/15 pt-4 text-xs leading-relaxed text-ivory/75">
-              <p>{profile.affiliation}</p>
-              <p className="mt-1">{profile.labName}</p>
+              <p>
+                <a
+                  href={profile.externalLinks.ipk}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-white/20 underline-offset-4 transition-colors hover:text-wheat-light hover:decoration-wheat-light"
+                >
+                  IPK Gatersleben
+                </a>{' '}
+                &amp; Georg-August-Universität Göttingen
+              </p>
+              <p className="mt-1">
+                <a
+                  href={profile.externalLinks.rootDevLab}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-white/20 underline-offset-4 transition-colors hover:text-wheat-light hover:decoration-wheat-light"
+                >
+                  {profile.labName}
+                </a>
+              </p>
               <p className="mt-3 text-ivory/90">
                 Academic references are available upon request.
               </p>

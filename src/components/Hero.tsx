@@ -26,7 +26,15 @@ export function Hero({ onOpenCvPreview }: HeroProps) {
                   ·
                 </span>
                 <span className="text-ink-muted dark:text-ivory-muted">
-                  {profile.affiliation}
+                  <a
+                    href={profile.externalLinks.ipk}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline decoration-linen underline-offset-4 transition-colors hover:text-forest hover:decoration-forest dark:decoration-botanical-700 dark:hover:text-wheat-light dark:hover:decoration-wheat-light"
+                  >
+                    IPK Gatersleben
+                  </a>{' '}
+                  &amp; Georg-August-Universität Göttingen
                 </span>
               </p>
 

@@ -5,7 +5,31 @@ interface AboutSectionProps {
   metrics: AcademicMetricsSnapshot;
 }
 
+const inlineLinkClass =
+  'underline decoration-linen underline-offset-4 transition-colors hover:text-forest hover:decoration-forest dark:decoration-botanical-700 dark:hover:text-wheat-light dark:hover:decoration-wheat-light';
+
+function ExternalBioLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={inlineLinkClass}
+    >
+      {children}
+    </a>
+  );
+}
+
 export function AboutSection({ metrics }: AboutSectionProps) {
+  const { ipk, rootDevLab, iiserTirupati, supervisors } = profile.externalLinks;
+
   return (
     <section
       id="about"
@@ -21,14 +45,14 @@ export function AboutSection({ metrics }: AboutSectionProps) {
               Bridging root anatomy and quantitative genetics.
             </h2>
             <p className="mt-4 text-sm text-ink-muted dark:text-ivory-muted">
-              {profile.labName}
+              <ExternalBioLink href={rootDevLab}>{profile.labName}</ExternalBioLink>
               <br />
               ORCID{' '}
               <a
                 href={profile.links.orcid}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-xs underline decoration-linen underline-offset-4 transition-colors hover:text-forest hover:decoration-forest dark:decoration-botanical-700 dark:hover:text-wheat-light"
+                className={`font-mono text-xs ${inlineLinkClass}`}
               >
                 {profile.links.orcidId}
               </a>
@@ -37,8 +61,38 @@ export function AboutSection({ metrics }: AboutSectionProps) {
 
           <div className="space-y-8 lg:col-span-8">
             <div className="max-w-[68ch] space-y-5 text-base leading-[1.7] text-ink/90 dark:text-ivory/90">
-              <p>{profile.bioLead}</p>
-              <p>{profile.bioPrior}</p>
+              <p>
+                I am a plant biologist investigating how root anatomical traits
+                and developmental timing shape resource acquisition and stress
+                resilience in temperate cereals. As a doctoral researcher
+                supervised by{' '}
+                <ExternalBioLink href={supervisors.hannahSchneider}>
+                  Prof. Dr. Hannah Schneider
+                </ExternalBioLink>{' '}
+                and{' '}
+                <ExternalBioLink href={supervisors.dylanJones}>
+                  Dr. Dylan H. Jones
+                </ExternalBioLink>
+                , I integrate stain-free UV autofluorescence microscopy,
+                allometric scaling, mixed-effects modeling, and GWAS to uncover
+                how wheat nodal roots vary across genotypes and environments.
+              </p>
+              <p>
+                Earlier, I completed an integrated BS–MS in Biology at{' '}
+                <ExternalBioLink href={iiserTirupati}>
+                  IISER Tirupati
+                </ExternalBioLink>
+                , carrying out my master’s thesis at{' '}
+                <ExternalBioLink href={ipk}>IPK Gatersleben</ExternalBioLink> with{' '}
+                <ExternalBioLink href={supervisors.thorstenSchnurbusch}>
+                  Prof. Dr. Thorsten Schnurbusch
+                </ExternalBioLink>{' '}
+                and{' '}
+                <ExternalBioLink href={supervisors.guyGolan}>
+                  Dr. Guy Golan
+                </ExternalBioLink>{' '}
+                on durum wheat spike morphogenesis and transcriptomics.
+              </p>
             </div>
 
             {/* Quiet inline research scope & citation line */}

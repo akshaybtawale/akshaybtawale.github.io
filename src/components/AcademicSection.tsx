@@ -147,13 +147,35 @@ export function AcademicSection() {
                       <span className="mx-1.5 font-normal text-ink-muted/70 dark:text-ivory-muted/60">
                         ·
                       </span>
-                      <span className="font-normal text-ink-muted dark:text-ivory-muted">
-                        {entry.place}
-                      </span>
+                      {entry.placeUrl ? (
+                        <a
+                          href={entry.placeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-normal text-ink-muted underline decoration-linen underline-offset-4 transition-colors hover:text-forest hover:decoration-forest dark:text-ivory-muted dark:decoration-botanical-700 dark:hover:text-wheat-light dark:hover:decoration-wheat-light"
+                        >
+                          {entry.place}
+                        </a>
+                      ) : (
+                        <span className="font-normal text-ink-muted dark:text-ivory-muted">
+                          {entry.place}
+                        </span>
+                      )}
                     </p>
                     {entry.detail && (
                       <p className="mt-0.5 text-xs italic text-ink-muted dark:text-ivory-muted">
-                        {entry.detail}
+                        {entry.detailUrl ? (
+                          <a
+                            href={entry.detailUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline decoration-linen underline-offset-4 transition-colors hover:text-forest hover:decoration-forest dark:decoration-botanical-700 dark:hover:text-wheat-light dark:hover:decoration-wheat-light"
+                          >
+                            {entry.detail}
+                          </a>
+                        ) : (
+                          entry.detail
+                        )}
                       </p>
                     )}
                   </div>

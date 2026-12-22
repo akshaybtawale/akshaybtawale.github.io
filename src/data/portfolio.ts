@@ -73,7 +73,9 @@ export interface TimelineEntry {
   kindLabel: string;
   title: string;
   place: string;
+  placeUrl?: string;
   detail?: string;
+  detailUrl?: string;
   upcoming?: boolean;
   photos?: TimelinePhoto[];
 }
@@ -96,17 +98,12 @@ export const profile = {
   shortName: 'Akshay B. Tawale',
   pronouns: 'He/Him',
   role: 'PhD Researcher',
-  affiliation: 'IPK Gatersleben & Georg-August-Universität Göttingen',
   labName: 'Genetics and Physiology of Root Development Lab',
   instituteFull: 'Leibniz Institute of Plant Genetics and Crop Plant Research (IPK)',
   address: 'Corrensstraße 3, 06466 Seeland, OT Gatersleben, Germany',
   email: 'tawale@ipk-gatersleben.de',
   tagline:
     'Dissecting the genetic architecture and anatomical patterning of cereal root systems.',
-  bioLead:
-    'I am a plant biologist investigating how root anatomical traits and developmental timing shape resource acquisition and stress resilience in temperate cereals. As a doctoral researcher supervised by Prof. Dr. Hannah Schneider and Dr. Dylan H. Jones, I integrate stain-free UV autofluorescence microscopy, allometric scaling, mixed-effects modeling, and GWAS to uncover how wheat nodal roots vary across genotypes and environments.',
-  bioPrior:
-    'Earlier, I completed an integrated BS–MS in Biology at IISER Tirupati, carrying out my master’s thesis at IPK Gatersleben with Prof. Dr. Thorsten Schnurbusch and Dr. Guy Golan on durum wheat spike morphogenesis and transcriptomics.',
   postdocNote:
     'Looking ahead to postdoctoral research, I am keen to combine high-resolution root anatomical phenotyping with functional genomics, multi-environment modeling, and crop breeding pipelines to translate below-ground trait discovery into climate-resilient cereal ideotypes.',
   links: {
@@ -118,6 +115,22 @@ export const profile = {
       'https://www.researchgate.net/profile/Akshay-Babasaheb-Tawale',
     linkedin: 'https://www.linkedin.com/in/akshay-babasaheb-tawale-728005209',
     github: 'https://github.com/akshaybtawale?tab=repositories',
+  },
+  externalLinks: {
+    ipk: 'https://www.ipk-gatersleben.de/en/',
+    rootDevLab:
+      'https://www.ipk-gatersleben.de/en/research/physiology-and-cell-biology/genetics-and-physiology-of-root-development',
+    iiserTirupati: 'https://www.iisertirupati.ac.in/',
+    supervisors: {
+      hannahSchneider:
+        'https://scholar.google.com/citations?user=_lMz9nYAAAAJ&hl=en&oi=ao',
+      dylanJones:
+        'https://scholar.google.com/citations?user=nzD-T0QAAAAJ&hl=en&oi=ao',
+      thorstenSchnurbusch:
+        'https://scholar.google.com/citations?user=WHBR3hUAAAAJ&hl=en&oi=ao',
+      guyGolan:
+        'https://scholar.google.com/citations?user=lNr90igAAAAJ&hl=en&oi=ao',
+    },
   },
 };
 
@@ -401,6 +414,8 @@ export const timelineItems: TimelineEntry[] = [
     title: 'PhD in Biology & Researcher · IPK Gatersleben',
     place: 'Georg-August-Universität Göttingen · Germany',
     detail: 'Genetics & Physiology of Root Development Lab',
+    detailUrl:
+      'https://www.ipk-gatersleben.de/en/research/physiology-and-cell-biology/genetics-and-physiology-of-root-development',
     photos: [
       {
         url: `${import.meta.env.BASE_URL}assets/aistudio/Genetics_and_Physiology_of_Root_Development_Lab_0e1afec8.webp`,
@@ -442,6 +457,7 @@ export const timelineItems: TimelineEntry[] = [
     kindLabel: 'Master’s',
     title: 'Master’s Researcher & Assistant · Plant Architecture Lab',
     place: 'IPK Gatersleben, Germany',
+    placeUrl: 'https://www.ipk-gatersleben.de/en/',
     photos: [
       {
         url: `${import.meta.env.BASE_URL}assets/aistudio/Plant_Architecture_Lab_e8235e57.webp`,
@@ -457,6 +473,7 @@ export const timelineItems: TimelineEntry[] = [
     kindLabel: 'Intern',
     title: 'Undergraduate Research Intern · Plant Functional Genomics Lab',
     place: 'IISER Tirupati, India',
+    placeUrl: 'https://www.iisertirupati.ac.in/',
     photos: [
       {
         url: `${import.meta.env.BASE_URL}assets/aistudio/Plant_Functional_Genomics_Lab_7fe1dbc6.webp`,
@@ -481,6 +498,7 @@ export const timelineItems: TimelineEntry[] = [
     kindLabel: 'Wet lab',
     title: 'Wet Lab Researcher · iGEM Synthetic Biology Team',
     place: 'IISER Tirupati, India',
+    placeUrl: 'https://www.iisertirupati.ac.in/',
   },
   {
     id: 'bsms-iiser',
@@ -489,6 +507,7 @@ export const timelineItems: TimelineEntry[] = [
     kindLabel: 'Degree',
     title: 'Integrated BS–MS in Biology',
     place: 'IISER Tirupati, India',
+    placeUrl: 'https://www.iisertirupati.ac.in/',
   },
   {
     id: 'inspire',
@@ -505,6 +524,7 @@ export const timelineItems: TimelineEntry[] = [
     kindLabel: 'Outreach',
     title: 'Student Volunteer · Science Festivals & Outreach',
     place: 'IISER Tirupati, India',
+    placeUrl: 'https://www.iisertirupati.ac.in/',
   },
 ];
 
