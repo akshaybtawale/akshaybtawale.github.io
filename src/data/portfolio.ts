@@ -180,9 +180,9 @@ export const projectStories: ProjectStory[] = [
     figureCaption: 'Directional schematic · sequential root-class pacing (°Cd)',
     paperLinks: [
       {
-        label: 'bioRxiv 2026.04.24.720680',
-        href: 'https://doi.org/10.64898/2026.04.24.720680',
-        tag: 'Preprint',
+        label: 'Journal of Experimental Botany · erag652',
+        href: 'https://doi.org/10.1093/jxb/erag652',
+        tag: 'Peer-reviewed',
       },
       {
         label: 'Follow-up manuscript',
@@ -332,8 +332,8 @@ export const publications: Publication[] = [
   },
   {
     id: 'schierenbeck2026biorxiv',
-    category: 'preprint',
-    statusLabel: 'Preprint',
+    category: 'peer-reviewed',
+    statusLabel: 'Peer-reviewed article',
     authors: [
       { name: 'Schierenbeck M' },
       { name: 'Tawale AB', isSelf: true },
@@ -346,17 +346,17 @@ export const publications: Publication[] = [
     ],
     year: '2026',
     title:
-      'A thermal time framework drives coordinated below- and above-ground development in temperate cereal crops.',
-    venue: 'bioRxiv',
-    volumePages: '2026.04.24.720680',
-    doi: 'https://doi.org/10.64898/2026.04.24.720680',
+      'A thermal time framework coordinates phytomer-linked root and shoot developmental programs in temperate cereal crops.',
+    venue: 'Journal of Experimental Botany',
+    volumePages: 'erag652',
+    doi: 'https://doi.org/10.1093/jxb/erag652',
     themeIds: ['dynamics-plasticity'],
     bibtex: `@article{schierenbeck2026framework,
-  title={A thermal time framework drives coordinated below- and above-ground development in temperate cereal crops},
+  title={A thermal time framework coordinates phytomer-linked root and shoot developmental programs in temperate cereal crops},
   author={Schierenbeck, Matias and Tawale, Akshay Babasaheb and Lopez-Valdivia, Ivan and Jones, Dylan H and Wolf, A and Linow, P and Trautewig, C and Schneider, Hannah M},
-  journal={bioRxiv},
+  journal={Journal of Experimental Botany},
   year={2026},
-  doi={10.64898/2026.04.24.720680}
+  doi={10.1093/jxb/erag652}
 }`,
   },
 ];
