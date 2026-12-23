@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, Maximize2, X } from 'lucide-react';
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  ExternalLink,
+  Maximize2,
+  X,
+} from 'lucide-react';
 import {
   projectStories,
   type ProjectFigureKind,
@@ -38,26 +44,25 @@ function ProjectFigure({
   figureFit?: 'cover' | 'contain';
   figureBg?: 'black' | 'white';
   compact?: boolean;
-  onExpand?: (figure: LightboxFigure) => void;
+  onExpand?: (figure: LightboxFigure, trigger?: HTMLElement | null) => void;
 }) {
   if (figureUrl) {
     const isContain = figureFit === 'contain';
     const isWhite = figureBg === 'white';
     const alt = figureAlt ?? caption;
+    const figurePayload: LightboxFigure = {
+      url: figureUrl,
+      alt,
+      caption,
+      credit: figureCredit,
+      bg: figureBg,
+    };
 
     return (
       <figure className="overflow-hidden rounded-lg border border-linen bg-parchment/60 dark:border-botanical-700 dark:bg-botanical-950/60">
         <button
           type="button"
-          onClick={() =>
-            onExpand?.({
-              url: figureUrl,
-              alt,
-              caption,
-              credit: figureCredit,
-              bg: figureBg,
-            })
-          }
+          onClick={(e) => onExpand?.(figurePayload, e.currentTarget)}
           className={`group relative block w-full cursor-zoom-in overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-forest dark:focus-visible:outline-wheat-light ${
             compact ? 'aspect-[16/10]' : 'aspect-[16/9]'
           } ${isContain ? (isWhite ? 'bg-white p-1.5' : 'bg-black p-1.5') : ''}`}
@@ -73,20 +78,20 @@ function ProjectFigure({
             }`}
           />
           <div aria-hidden="true" data-image-shield className="absolute inset-0" />
-          <span
-            aria-hidden="true"
-            className={`pointer-events-none absolute right-2 bottom-2 inline-flex h-7 w-7 items-center justify-center rounded-md opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 ${
-              isWhite
-                ? 'bg-ink/75 text-white'
-                : 'bg-black/65 text-white/90'
-            }`}
-          >
-            <Maximize2 className="h-3.5 w-3.5" />
-          </span>
         </button>
-        <figcaption className="border-t border-linen/70 px-3 py-1.5 font-mono text-[10px] leading-snug text-ink-muted dark:border-botanical-800 dark:text-ivory-muted">
-          {caption}
-          {figureCredit ? ` · ${figureCredit}` : ''}
+        <figcaption className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-linen/70 px-3 py-1.5 font-mono text-[10px] leading-snug text-ink-muted dark:border-botanical-800 dark:text-ivory-muted">
+          <span>
+            {caption}
+            {figureCredit ? ` · ${figureCredit}` : ''}
+          </span>
+          <button
+            type="button"
+            onClick={(e) => onExpand?.(figurePayload, e.currentTarget)}
+            className="inline-flex shrink-0 cursor-pointer items-center gap-1 whitespace-nowrap font-medium text-forest transition-colors hover:text-forest-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest dark:text-wheat-light dark:hover:text-wheat-soft dark:focus-visible:outline-wheat-light"
+          >
+            <Maximize2 className="h-3 w-3 shrink-0" aria-hidden="true" />
+            Click to enlarge
+          </button>
         </figcaption>
       </figure>
     );
@@ -215,10 +220,10 @@ function ProjectFigure({
               opacity="0.55"
             />
             <text
-              x="193"
-              y="120"
+              x="140"
+              y="131"
               textAnchor="middle"
-              className="fill-ink-muted font-mono text-[10px] dark:fill-ivory-muted"
+              className="fill-ink-muted font-mono text-[9.5px] dark:fill-ivory-muted"
               stroke="none"
             >
               4 spike stages · rachis RNA-seq
@@ -295,21 +300,57 @@ export function ResearchThemes({ onJumpToPublications }: ResearchThemesProps) {
   const featuredStories = projectStories.filter((s) => s.featured);
   const pastStories = projectStories.filter((s) => !s.featured);
   const [expandedFigure, setExpandedFigure] = useState<LightboxFigure | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+
+  const handleExpand = (figure: LightboxFigure, trigger?: HTMLElement | null) => {
+    lastTriggerRef.current = trigger ?? null;
+    setExpandedFigure(figure);
+  };
 
   useEffect(() => {
     if (!expandedFigure) return;
+    const triggerEl = lastTriggerRef.current;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     closeButtonRef.current?.focus();
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setExpandedFigure(null);
+      if (e.key === 'Escape') {
+        setExpandedFigure(null);
+        return;
+      }
+
+      if (e.key === 'Tab' && dialogRef.current) {
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement;
+
+        if (e.shiftKey) {
+          if (active === first || !dialogRef.current.contains(active)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (active === last || !dialogRef.current.contains(active)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
+
     window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
+      triggerEl?.focus();
     };
   }, [expandedFigure]);
 
@@ -357,7 +398,7 @@ export function ResearchThemes({ onJumpToPublications }: ResearchThemesProps) {
                   figureCredit={story.figureCredit}
                   figureFit={story.figureFit}
                   figureBg={story.figureBg}
-                  onExpand={setExpandedFigure}
+                  onExpand={handleExpand}
                 />
               </div>
 
@@ -413,7 +454,7 @@ export function ResearchThemes({ onJumpToPublications }: ResearchThemesProps) {
               figureFit={story.figureFit}
               figureBg={story.figureBg}
               compact
-              onExpand={setExpandedFigure}
+              onExpand={handleExpand}
             />
 
             <div className="min-w-0">
@@ -473,6 +514,7 @@ export function ResearchThemes({ onJumpToPublications }: ResearchThemesProps) {
           onClick={() => setExpandedFigure(null)}
         >
           <div
+            ref={dialogRef}
             className={`relative flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-xl border shadow-2xl ${
               expandedFigure.bg === 'white'
                 ? 'border-linen bg-white'
@@ -481,33 +523,48 @@ export function ResearchThemes({ onJumpToPublications }: ResearchThemesProps) {
             onClick={(e) => e.stopPropagation()}
           >
             <div
-              className={`flex items-center justify-between gap-4 border-b px-4 py-2.5 ${
+              className={`flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b px-4 py-2.5 ${
                 expandedFigure.bg === 'white'
                   ? 'border-linen bg-parchment/70'
                   : 'border-white/10'
               }`}
             >
               <p
-                className={`font-mono text-[11px] leading-snug ${
+                className={`min-w-0 flex-1 font-mono text-[11px] leading-snug ${
                   expandedFigure.bg === 'white' ? 'text-ink-muted' : 'text-white/80'
                 }`}
               >
                 {expandedFigure.caption}
                 {expandedFigure.credit ? ` · ${expandedFigure.credit}` : ''}
               </p>
-              <button
-                ref={closeButtonRef}
-                type="button"
-                onClick={() => setExpandedFigure(null)}
-                className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-colors focus-visible:outline-2 ${
-                  expandedFigure.bg === 'white'
-                    ? 'text-ink-muted hover:bg-ink/10 hover:text-ink focus-visible:outline-forest'
-                    : 'text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline-wheat-light'
-                }`}
-                aria-label="Close figure preview"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              <div className="flex shrink-0 items-center gap-2">
+                <a
+                  href={expandedFigure.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-2 ${
+                    expandedFigure.bg === 'white'
+                      ? 'border-linen bg-white text-forest hover:border-forest/40 hover:bg-parchment focus-visible:outline-forest'
+                      : 'border-white/20 bg-white/5 text-white/90 hover:border-white/35 hover:bg-white/10 focus-visible:outline-wheat-light'
+                  }`}
+                >
+                  Open full size
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                </a>
+                <button
+                  ref={closeButtonRef}
+                  type="button"
+                  onClick={() => setExpandedFigure(null)}
+                  className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-colors focus-visible:outline-2 ${
+                    expandedFigure.bg === 'white'
+                      ? 'text-ink-muted hover:bg-ink/10 hover:text-ink focus-visible:outline-forest'
+                      : 'text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline-wheat-light'
+                  }`}
+                  aria-label="Close figure preview"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
             </div>
             <div className="relative flex min-h-0 flex-1 items-center justify-center p-2 sm:p-4">
               <img

@@ -162,7 +162,7 @@ export const projectStories: ProjectStory[] = [
     figureCaption: 'Graphical abstract · nodal root allometry, tissue trade-offs & GWAS',
     figureUrl: `${import.meta.env.BASE_URL}assets/aistudio/graph_abstract_e539ccb2.webp`,
     figureAlt:
-      'Four-panel graphical abstract for nodal root anatomy and allometry across 190 wheat genotypes (field and greenhouse): (1) ontogenetic series N1–N4 showing 4.6x raw root area increase and node-specific vs. shared reference size X0,common = 0.198 mm²; (2) raw vs. size-corrected tissue trade-offs between basal N1 and apical N4; (3) GLMM slopes before and after allometric size correction with key reversals for mCCD (0.137 to -0.007) and SxA (0.039 to -0.341); (4) divergent FarmCPU GWAS loci and GO enrichment between raw and size-corrected traits (χ² P = 0.026).',
+      'Four-panel graphical abstract for nodal root anatomy and allometry across 190 wheat genotypes (field and greenhouse): (1) ontogenetic series N1–N4 showing 4.6x raw root area increase and node-specific vs. shared reference size X0,common = 0.198 mm²; (2) raw vs. size-corrected tissue trade-offs between basal N1 and apical N4; (3) GLMM slopes before and after allometric size correction with stele area reversing (0.039 to -0.341) and the mCCD trend disappearing (0.137 to -0.007); (4) divergent FarmCPU GWAS loci and GO enrichment between raw and size-corrected traits (field χ² P = 0.026).',
     figureCredit: 'Tawale et al. (2026), bioRxiv · 2026.11.16.766962',
     figureFit: 'contain',
     figureBg: 'white',
@@ -190,8 +190,8 @@ export const projectStories: ProjectStory[] = [
     figureCaption: 'Graphical abstract · leaf & nodal root emergence in thermal time',
     figureUrl: `${import.meta.env.BASE_URL}assets/aistudio/rhizochron_abs_2_2x_e111a81c.webp`,
     figureAlt:
-      'Graphical abstract showing cereal root architecture (main culm, crown roots, seminal roots, and lateral roots) and thermal time coordination of leaf and nodal root emergence, including wheat node fluorescence and brightfield images (15 mm scale bars), mean offset ΔGDD = 135.6 °C d, phyllochron 126.6 °C d, and rhizochron 146.1 °C d.',
-    figureCredit: 'Schierenbeck et al. (2026), J. Exp. Bot. · erag652',
+      'Graphical abstract showing cereal root architecture (main culm, crown roots, seminal roots, and lateral roots) and thermal time coordination of leaf and nodal root emergence, including wheat node fluorescence and brightfield images, mean offset ΔGDD = 135.6 °C d, phyllochron 126.6 °C d, and rhizochron 146.1 °C d.',
+    figureCredit: 'Schierenbeck et al. (2026), J. Exp. Bot. · erag652 · CC BY 4.0',
     figureFit: 'contain',
     figureBg: 'black',
     paperLinks: [
