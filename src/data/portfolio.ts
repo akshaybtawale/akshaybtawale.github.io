@@ -149,11 +149,11 @@ export const projectStories: ProjectStory[] = [
     featured: true,
     title: 'Nodal root anatomy & allometry',
     question:
-      'How much anatomical variation across wheat nodal roots is true positional patterning versus a byproduct of root thickness?',
+      'How much of the anatomical variation across wheat nodal roots is linked to nodal position, and how much to root size?',
     approach:
-      'Field and controlled-greenhouse phenotyping paired with stain-free UV autofluorescence microscopy of ~4,200 transverse sections (N1–N4) across 190 wheat genotypes using Rapid Anatomics Tool (RAT), SMA size-correction, mixed-effects models (glmmTMB, lme4, DHARMa, emmeans), and GWAS in GAPIT v3.0 (FarmCPU & MLMM).',
+      'Field and controlled-greenhouse phenotyping paired with stain-free UV autofluorescence microscopy of ~4,200 transverse sections (N1–N4) across 190 wheat genotypes using Rapid Anatomics Tool (RAT), allometric size correction (log-log regression, with GLMs for count traits), mixed-effects models (glmmTMB, lme4, DHARMa, emmeans), and GWAS in GAPIT v3.0 (FarmCPU, with MLMM for validation).',
     finding:
-      'Apical nodes (N4) retain smaller stele and metaxylem areas than basal roots (N1) even after controlling for root cross-sectional area, revealing distinct genetic control across whorls for breeding resource-efficient cereals.',
+      'After correcting for root cross-sectional area, roots from apical nodes (N4) had smaller stele and metaxylem areas than basal roots (N1), so root size alone does not explain the differences. GWAS found largely distinct associations for raw and size-corrected traits, varying between nodes and environments.',
     figureKind: 'anatomy-allometry',
     figureCaption: 'Directional schematic · basal N1 vs. apical N4 cross-sections',
     paperLinks: [
@@ -173,9 +173,9 @@ export const projectStories: ProjectStory[] = [
     question:
       'How does accumulated temperature coordinate the timing and contribution of distinct root classes with shoot growth in temperate cereals?',
     approach:
-      'Multi-time-point root and shoot phenotyping of wheat, rye, and barley at 18 °C and 26 °C under controlled conditions, analyzed with thermal-time frameworks.',
+      'Root and shoot development of wheat, barley and rye tracked over time at mean temperatures of 18 °C and 26 °C in the greenhouse, plus a field trial, analysed in thermal time.',
     finding:
-      'Thermal time aligns below- and above-ground developmental pacing across cereal root classes, capturing dynamic shifts in which root classes carry resource uptake as the canopy develops.',
+      'Nodal roots emerged in step with leaves when development was measured in thermal time. A new root node appeared about every 146 °C d, close to the 127 °C d between leaves.',
     figureKind: 'thermal-time',
     figureCaption: 'Directional schematic · sequential root-class pacing (°Cd)',
     paperLinks: [
@@ -201,7 +201,7 @@ export const projectStories: ProjectStory[] = [
     approach:
       'Field phenotyping, stereomicroscopic dissections across four spike stages, custom bulk RNA-seq pipeline on Galaxy, and GO enrichment (clusterProfiler).',
     finding:
-      'Linked contrasting spike-length phenotypes to stage-specific transcriptional programs in rachis tissue, presented as a poster at Botanik Tagung 2024.',
+      'Compared spike length and rachis gene expression between lines with contrasting alleles. Both genotype and developmental stage affected the rachis transcriptome. Presented as a poster at Botanik Tagung 2024.',
     figureKind: 'ancestral-spike',
     figureCaption: 'Directional schematic · spike dissection stages',
     paperLinks: [],

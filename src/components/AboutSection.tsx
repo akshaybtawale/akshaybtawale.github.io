@@ -64,7 +64,7 @@ export function AboutSection({ metrics }: AboutSectionProps) {
             <div className="max-w-[68ch] space-y-5 text-base leading-[1.7] text-ink/90 dark:text-ivory/90">
               <p>
                 I am a plant biologist studying how cereal roots develop, and
-                how their anatomy supports nutrient uptake and stress
+                how their anatomy relates to nutrient uptake and stress
                 resilience. In my PhD at IPK Gatersleben, supervised by{' '}
                 <ExternalBioLink href={supervisors.hannahSchneider}>
                   Prof. Dr. Hannah Schneider

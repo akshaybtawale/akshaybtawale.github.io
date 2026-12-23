@@ -88,11 +88,11 @@ function ProjectFigure({
             {/* Arrow */}
             <path d="M120 68 H152 M146 62 L152 68 L146 74" strokeWidth="1.3" opacity="0.65" />
 
-            {/* Apical N4 cross-section: larger cortex, proportionally smaller stele & MX */}
+            {/* Apical N4 cross-section: larger cortex, similar raw stele & smaller MX */}
             <circle cx="204" cy="68" r="44" strokeWidth="1.5" opacity="0.9" />
             <circle cx="204" cy="68" r="32" strokeWidth="0.9" strokeDasharray="3 3" opacity="0.4" />
             <circle cx="204" cy="68" r="21" strokeWidth="0.9" strokeDasharray="3 3" opacity="0.35" />
-            <circle cx="204" cy="68" r="12" strokeWidth="1.6" className="fill-forest/10 dark:fill-wheat-light/12" />
+            <circle cx="204" cy="68" r="15" strokeWidth="1.6" className="fill-forest/10 dark:fill-wheat-light/12" />
             <circle cx="200" cy="66" r="2.6" strokeWidth="1.2" />
             <circle cx="208" cy="66" r="2.6" strokeWidth="1.2" />
             <circle cx="204" cy="73" r="2.6" strokeWidth="1.2" />

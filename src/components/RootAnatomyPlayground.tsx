@@ -16,25 +16,30 @@ type LayerId =
   | 'metaxylem'
   | 'protoxylem';
 
+interface TrendPair {
+  raw: string;
+  corrected: string;
+}
+
 interface NodeProfile {
   node: number;
   label: string;
   position: string;
   /** Relative raw outer radius (illustrative, matching N1 -> N4 increase in RxA) */
   rawOuterPx: number;
-  /** Relative stele-to-root radius ratio (decreases from basal N1 to apical N4) */
+  /** Relative stele-to-root radius ratio (decreases from basal N1 to apical N4 so size-corrected SxA drops) */
   steleRatio: number;
-  /** Schematic metaxylem vessel count (illustrative reduction in MX area from N1 -> N4) */
+  /** Schematic metaxylem vessel count (held at 5 across N1–N4; MX area declines via vessel radius) */
   mxCount: number;
   /** Relative metaxylem vessel radius (decreases from basal N1 to apical N4) */
   mxRadiusPx: number;
-  /** Relative cortical ring count (reflects higher CA in apical nodes) */
+  /** Relative cortical ring count (reflects higher raw CA in apical nodes) */
   cortexRings: number;
-  rxaTrend: string;
-  sxaTrend: string;
-  csrTrend: string;
-  mxTrend: string;
-  mccdTrend: string;
+  rxa: TrendPair;
+  sxa: TrendPair;
+  mx: TrendPair;
+  csr: TrendPair;
+  mccd: TrendPair;
 }
 
 interface LayerInfo {
@@ -61,10 +66,13 @@ const REFERENCE_RADIUS_PX = 114;
 const LOUPE_RADIUS = 54;
 const LOUPE_ZOOM = 1.85;
 
+const PROTOXYLEM_COUNT = 12;
+
 /**
- * Directional profiles strictly grounded in the abstract & methods of:
+ * Directional field-trial profiles grounded in:
  * Tawale AB et al. (2026), bioRxiv 2026.11.16.766962 (doi:10.64898/2026.11.16.766962).
- * Exact raw means/slopes are omitted until supplied from the manuscript tables.
+ * Exact raw means/slopes are omitted; mxCount is held constant at 5 across N1–N4
+ * while decreasing mxRadiusPx reflects the decline in metaxylem area.
  */
 const nodeProfiles: NodeProfile[] = [
   {
@@ -73,14 +81,14 @@ const nodeProfiles: NodeProfile[] = [
     position: 'Basal node',
     rawOuterPx: 92,
     steleRatio: 0.45,
-    mxCount: 7,
+    mxCount: 5,
     mxRadiusPx: 8.2,
     cortexRings: 2,
-    rxaTrend: 'Smaller RxA',
-    sxaTrend: 'Larger SxA',
-    csrTrend: 'Lower CSR',
-    mxTrend: 'Larger MX area',
-    mccdTrend: 'Stable mCCD',
+    rxa: { raw: 'Smallest', corrected: 'Fixed' },
+    sxa: { raw: 'Slightly smaller', corrected: 'Largest' },
+    mx: { raw: 'Largest', corrected: 'Largest' },
+    csr: { raw: 'Lowest', corrected: 'Lowest' },
+    mccd: { raw: 'Smaller', corrected: 'No clear change' },
   },
   {
     node: 2,
@@ -88,14 +96,14 @@ const nodeProfiles: NodeProfile[] = [
     position: 'Lower-mid node',
     rawOuterPx: 106,
     steleRatio: 0.4,
-    mxCount: 6,
+    mxCount: 5,
     mxRadiusPx: 7.4,
     cortexRings: 3,
-    rxaTrend: 'Intermediate RxA',
-    sxaTrend: 'Moderate SxA',
-    csrTrend: 'Moderate CSR',
-    mxTrend: 'Moderate MX area',
-    mccdTrend: 'Stable mCCD',
+    rxa: { raw: 'Intermediate', corrected: 'Fixed' },
+    sxa: { raw: 'Intermediate', corrected: 'Intermediate' },
+    mx: { raw: 'Intermediate', corrected: 'Intermediate' },
+    csr: { raw: 'Intermediate', corrected: 'Intermediate' },
+    mccd: { raw: 'Intermediate', corrected: 'No clear change' },
   },
   {
     node: 3,
@@ -106,11 +114,11 @@ const nodeProfiles: NodeProfile[] = [
     mxCount: 5,
     mxRadiusPx: 6.5,
     cortexRings: 3,
-    rxaTrend: 'Larger RxA',
-    sxaTrend: 'Smaller SxA',
-    csrTrend: 'Higher CSR',
-    mxTrend: 'Smaller MX area',
-    mccdTrend: 'Stable mCCD',
+    rxa: { raw: 'Intermediate', corrected: 'Fixed' },
+    sxa: { raw: 'Intermediate', corrected: 'Intermediate' },
+    mx: { raw: 'Intermediate', corrected: 'Intermediate' },
+    csr: { raw: 'Intermediate', corrected: 'Intermediate' },
+    mccd: { raw: 'Intermediate', corrected: 'No clear change' },
   },
   {
     node: 4,
@@ -118,14 +126,14 @@ const nodeProfiles: NodeProfile[] = [
     position: 'Apical node',
     rawOuterPx: 134,
     steleRatio: 0.31,
-    mxCount: 4,
+    mxCount: 5,
     mxRadiusPx: 5.7,
     cortexRings: 4,
-    rxaTrend: 'Largest RxA',
-    sxaTrend: 'Smallest SxA',
-    csrTrend: 'Highest CSR',
-    mxTrend: 'Smallest MX area',
-    mccdTrend: 'Stable mCCD',
+    rxa: { raw: 'Largest', corrected: 'Fixed' },
+    sxa: { raw: 'Slightly larger', corrected: 'Smallest' },
+    mx: { raw: 'Smallest', corrected: 'Smallest' },
+    csr: { raw: 'Highest', corrected: 'Highest' },
+    mccd: { raw: 'Larger', corrected: 'No clear change' },
   },
 ];
 
@@ -505,8 +513,8 @@ function computeRootGeometry(
     };
   });
 
-  const protoxylemPositions = Array.from({ length: profile.mxCount }, (_, i) => {
-    const angle = ((i + 0.5) * Math.PI * 2) / profile.mxCount - Math.PI / 2;
+  const protoxylemPositions = Array.from({ length: PROTOXYLEM_COUNT }, (_, i) => {
+    const angle = (i * Math.PI * 2) / PROTOXYLEM_COUNT - Math.PI / 2;
     return {
       x: CX + Math.cos(angle) * steleRadiusPx * 0.82,
       y: CY + Math.sin(angle) * steleRadiusPx * 0.82,
@@ -528,14 +536,14 @@ const anatomicalLayers: LayerInfo[] = [
     id: 'epidermis',
     name: 'Epidermis & Exodermis',
     swatch: '#82C4A5',
-    role: 'Outer protective boundary regulating water entry and radial apoplastic barriers.',
+    role: 'Outer cell layers. The exodermis can form a barrier to water and ions.',
     focusFn: (g) => ({ x: CX, y: CY - g.outerRadiusPx + 3 }),
   },
   {
     id: 'cortex',
     name: 'Cortex',
     swatch: '#4C8A72',
-    role: 'Parenchyma tissue ring dominating raw root area (CA); expands sharply from N1 to N4 while mCCD remains stable.',
+    role: 'Ground tissue between the epidermis and the stele. Its raw area rises strongly from N1 to N4.',
     focusFn: (g) => ({
       x: CX + (g.steleRadiusPx + (g.outerRadiusPx - g.steleRadiusPx) * 0.52),
       y: CY,
@@ -545,7 +553,7 @@ const anatomicalLayers: LayerInfo[] = [
     id: 'endodermis',
     name: 'Endodermis',
     swatch: '#E2B85E',
-    role: 'Suberized inner boundary encircling the vascular cylinder (stele); strongly autofluorescent under UV.',
+    role: 'Innermost cortical layer around the stele, with suberin and lignin in its walls. It limits water and ion movement.',
     focusFn: (g) => ({ x: CX + g.steleRadiusPx, y: CY }),
   },
   {
@@ -1128,7 +1136,7 @@ export function RootAnatomyPlayground() {
                         fill="#F3F1EA"
                         opacity="0.72"
                       >
-                        {profile.rxaTrend}
+                        {profile.rxa.raw} RxA
                       </text>
                     </g>
 
@@ -1317,48 +1325,49 @@ export function RootAnatomyPlayground() {
               <p className="text-xs font-semibold tracking-wider text-forest dark:text-wheat-light">
                 {profile.label} Directional Summary
               </p>
-              <dl className="mt-4 divide-y divide-linen/90 text-sm dark:divide-botanical-800">
-                <div className="flex items-baseline justify-between gap-2 py-2.5">
-                  <dt className="text-xs text-ink-muted dark:text-ivory-muted">
-                    Root area (RxA)
-                  </dt>
-                  <dd className="font-mono text-xs font-medium text-ink dark:text-ivory">
-                    {profile.rxaTrend}
-                  </dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-2 py-2.5">
-                  <dt className="text-xs text-ink-muted dark:text-ivory-muted">
-                    Stele area (SxA)
-                  </dt>
-                  <dd className="font-mono text-xs font-medium text-ink dark:text-ivory">
-                    {profile.sxaTrend}
-                  </dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-2 py-2.5">
-                  <dt className="text-xs text-ink-muted dark:text-ivory-muted">
-                    Metaxylem area (MX)
-                  </dt>
-                  <dd className="font-mono text-xs font-medium text-ink dark:text-ivory">
-                    {profile.mxTrend}
-                  </dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-2 py-2.5">
-                  <dt className="text-xs text-ink-muted dark:text-ivory-muted">
-                    Cortex-to-stele (CSR)
-                  </dt>
-                  <dd className="font-mono text-xs font-medium text-ink dark:text-ivory">
-                    {profile.csrTrend}
-                  </dd>
-                </div>
-                <div className="flex items-baseline justify-between gap-2 py-2.5">
-                  <dt className="text-xs text-ink-muted dark:text-ivory-muted">
-                    Cortical cell Ø (mCCD)
-                  </dt>
-                  <dd className="font-mono text-xs font-medium text-ink dark:text-ivory">
-                    {profile.mccdTrend}
-                  </dd>
-                </div>
-              </dl>
+              <table className="mt-4 w-full border-collapse text-left text-xs">
+                <thead>
+                  <tr className="border-b border-linen dark:border-botanical-700">
+                    <th className="pb-2 pr-2 font-medium text-ink-muted dark:text-ivory-muted">
+                      Trait
+                    </th>
+                    <th className="pb-2 px-2 font-mono text-[11px] font-medium text-ink-muted dark:text-ivory-muted">
+                      Raw
+                    </th>
+                    <th className="pb-2 pl-2 font-mono text-[11px] font-medium text-ink-muted dark:text-ivory-muted">
+                      Size-corrected
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-linen/90 dark:divide-botanical-800">
+                  {[
+                    { label: 'Root area (RxA)', values: profile.rxa },
+                    { label: 'Stele area (SxA)', values: profile.sxa },
+                    { label: 'Metaxylem area (MX)', values: profile.mx },
+                    { label: 'Cortex-to-stele (CSR)', values: profile.csr },
+                    { label: 'Cortical cell Ø (mCCD)', values: profile.mccd },
+                  ].map((row) => (
+                    <tr key={row.label}>
+                      <th
+                        scope="row"
+                        className="py-2.5 pr-2 font-normal text-ink-muted dark:text-ivory-muted"
+                      >
+                        {row.label}
+                      </th>
+                      <td className="py-2.5 px-2 font-mono text-[11px] font-medium text-ink dark:text-ivory">
+                        {row.values.raw}
+                      </td>
+                      <td className="py-2.5 pl-2 font-mono text-[11px] font-medium text-ink dark:text-ivory">
+                        {row.values.corrected}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="mt-3 text-[11px] leading-relaxed text-ink-muted dark:text-ivory-muted">
+                Trends from the field trial. Outer layers, endodermis and
+                protoxylem are shown for orientation and were not measured.
+              </p>
             </div>
 
             {/* Interactive 2x3 Tissue Legend (activates Loupe seamlessly) */}
