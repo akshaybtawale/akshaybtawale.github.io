@@ -432,6 +432,19 @@ export function AcademicSection() {
                             ) : (
                               entry.detail
                             )}
+                            {entry.detailNote && (
+                              <>
+                                <span
+                                  aria-hidden="true"
+                                  className="mx-1.5 not-italic text-ink-muted/70 dark:text-ivory-muted/60"
+                                >
+                                  ·
+                                </span>
+                                <span className="not-italic">
+                                  {entry.detailNote}
+                                </span>
+                              </>
+                            )}
                           </p>
                         )}
                       </div>

@@ -80,6 +80,7 @@ export interface TimelineEntry {
   placeUrl?: string;
   detail?: string;
   detailUrl?: string;
+  detailNote?: string;
   upcoming?: boolean;
   photos?: TimelinePhoto[];
 }
@@ -475,6 +476,7 @@ export const timelineItems: TimelineEntry[] = [
     detail: 'Genetics & Physiology of Root Development Lab',
     detailUrl:
       'https://www.ipk-gatersleben.de/en/research/physiology-and-cell-biology/genetics-and-physiology-of-root-development',
+    detailNote: 'Funded by CMI Roullier, Saint-Malo, France',
     photos: [
       {
         url: `${import.meta.env.BASE_URL}assets/aistudio/Genetics_and_Physiology_of_Root_Development_Lab_0e1afec8.webp`,

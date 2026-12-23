@@ -74,7 +74,8 @@ export function AboutSection({ metrics }: AboutSectionProps) {
                 </ExternalBioLink>
                 , I combine root anatomy, physiology and quantitative genetics
                 to understand how wheat root systems vary across genotypes and
-                environments.
+                environments. My PhD is funded by the Centre Mondial de
+                l&apos;Innovation Roullier (Saint-Malo, France).
               </p>
               <p>
                 Earlier, I completed an integrated BS–MS in Biology at{' '}
