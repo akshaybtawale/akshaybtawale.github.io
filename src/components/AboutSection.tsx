@@ -43,7 +43,7 @@ export function AboutSection({ metrics }: AboutSectionProps) {
               About
             </p>
             <h2 className="mt-2 font-serif text-3xl font-medium leading-tight tracking-tight text-ink dark:text-ivory sm:text-[2.125rem]">
-              Bridging root anatomy and quantitative genetics.
+              How cereal roots build their tissues, and what those tissues do.
             </h2>
             <p className="mt-4 text-sm text-ink-muted dark:text-ivory-muted">
               <ExternalBioLink href={rootDevLab}>{profile.labName}</ExternalBioLink>
