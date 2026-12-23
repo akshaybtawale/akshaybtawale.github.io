@@ -62,10 +62,9 @@ export function AboutSection({ metrics }: AboutSectionProps) {
           <div className="space-y-8 lg:col-span-8">
             <div className="max-w-[68ch] space-y-5 text-base leading-[1.7] text-ink/90 dark:text-ivory/90">
               <p>
-                I am a plant biologist investigating how root anatomical traits
-                and developmental timing shape resource acquisition and stress
-                resilience in temperate cereals. As a doctoral researcher
-                supervised by{' '}
+                I am a plant biologist studying how cereal roots develop, and
+                how their anatomy supports nutrient uptake and stress
+                resilience. In my PhD at IPK Gatersleben, supervised by{' '}
                 <ExternalBioLink href={supervisors.hannahSchneider}>
                   Prof. Dr. Hannah Schneider
                 </ExternalBioLink>{' '}
@@ -73,9 +72,9 @@ export function AboutSection({ metrics }: AboutSectionProps) {
                 <ExternalBioLink href={supervisors.dylanJones}>
                   Dr. Dylan H. Jones
                 </ExternalBioLink>
-                , I integrate stain-free UV autofluorescence microscopy,
-                allometric scaling, mixed-effects modeling, and GWAS to uncover
-                how wheat nodal roots vary across genotypes and environments.
+                , I combine root anatomy, physiology and quantitative genetics
+                to understand how wheat root systems vary across genotypes and
+                environments.
               </p>
               <p>
                 Earlier, I completed an integrated BS–MS in Biology at{' '}
@@ -117,7 +116,7 @@ export function AboutSection({ metrics }: AboutSectionProps) {
 
             <div className="rounded-xl border border-linen bg-parchment/60 p-6 dark:border-botanical-700 dark:bg-botanical-900">
               <h3 className="font-serif text-lg font-medium text-forest dark:text-wheat-light">
-                Postdoctoral &amp; Collaboration Interests
+                Research Direction
               </h3>
               <p className="mt-2 max-w-[68ch] text-sm leading-[1.7] text-ink-muted dark:text-ivory-muted sm:text-[0.9375rem]">
                 {profile.postdocNote}

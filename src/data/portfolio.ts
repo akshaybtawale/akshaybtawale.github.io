@@ -108,9 +108,9 @@ export const profile = {
   address: 'Corrensstraße 3, 06466 Seeland, OT Gatersleben, Germany',
   email: 'tawale@ipk-gatersleben.de',
   tagline:
-    'Dissecting the genetic architecture and anatomical patterning of cereal root systems.',
+    'Understanding how cereal roots develop, adapt and support resilient crops.',
   postdocNote:
-    'Looking ahead to postdoctoral research, I am keen to combine high-resolution root anatomical phenotyping with functional genomics, multi-environment modeling, and crop breeding pipelines to translate below-ground trait discovery into climate-resilient cereal ideotypes.',
+    'I want to build my research around cereal root development: how root systems form, how they respond to their environment, and how that knowledge can improve crops. I am keen to add developmental and molecular approaches to my background in anatomy and quantitative genetics, and to keep my work connected to both academia and industry. I welcome conversations about postdoctoral projects and collaborations.',
   links: {
     scholar:
       'https://scholar.google.com/citations?user=BwlzcMoAAAAJ&hl=en&oi=ao',
