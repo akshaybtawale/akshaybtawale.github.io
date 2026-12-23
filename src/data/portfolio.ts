@@ -81,6 +81,7 @@ export interface TimelineEntry {
   detail?: string;
   detailUrl?: string;
   detailNote?: string;
+  detailNoteUrl?: string;
   upcoming?: boolean;
   photos?: TimelinePhoto[];
 }
@@ -127,6 +128,7 @@ export const profile = {
     rootDevLab:
       'https://www.ipk-gatersleben.de/en/research/physiology-and-cell-biology/genetics-and-physiology-of-root-development',
     iiserTirupati: 'https://www.iisertirupati.ac.in/',
+    cmiRoullier: 'https://www.roullier.com/en/innovation-agronomic-solutions/',
     supervisors: {
       hannahSchneider:
         'https://scholar.google.com/citations?user=_lMz9nYAAAAJ&hl=en&oi=ao',
@@ -477,6 +479,8 @@ export const timelineItems: TimelineEntry[] = [
     detailUrl:
       'https://www.ipk-gatersleben.de/en/research/physiology-and-cell-biology/genetics-and-physiology-of-root-development',
     detailNote: 'Funded by CMI Roullier, Saint-Malo, France',
+    detailNoteUrl:
+      'https://www.roullier.com/en/innovation-agronomic-solutions/',
     photos: [
       {
         url: `${import.meta.env.BASE_URL}assets/aistudio/Genetics_and_Physiology_of_Root_Development_Lab_0e1afec8.webp`,

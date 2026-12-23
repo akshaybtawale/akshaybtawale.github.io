@@ -441,7 +441,18 @@ export function AcademicSection() {
                                   ·
                                 </span>
                                 <span className="not-italic">
-                                  {entry.detailNote}
+                                  {entry.detailNoteUrl ? (
+                                    <a
+                                      href={entry.detailNoteUrl}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="underline decoration-linen underline-offset-4 transition-colors hover:text-forest hover:decoration-forest dark:decoration-botanical-700 dark:hover:text-wheat-light dark:hover:decoration-wheat-light"
+                                    >
+                                      {entry.detailNote}
+                                    </a>
+                                  ) : (
+                                    entry.detailNote
+                                  )}
                                 </span>
                               </>
                             )}
