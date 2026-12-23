@@ -208,10 +208,10 @@ function StoryLinks({
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-forest transition-colors hover:text-forest-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest dark:text-wheat-light dark:hover:text-wheat-soft dark:focus-visible:outline-wheat-light"
+            className="inline-flex flex-wrap items-center gap-1 text-left text-xs font-semibold text-forest transition-colors hover:text-forest-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest dark:text-wheat-light dark:hover:text-wheat-soft dark:focus-visible:outline-wheat-light"
           >
             {link.label}
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span className="font-normal text-ink-muted dark:text-ivory-muted">
               ({link.tag})
             </span>
@@ -221,10 +221,10 @@ function StoryLinks({
             key={link.label}
             type="button"
             onClick={() => onJumpToPublications(link.filterCategory ?? 'all')}
-            className="inline-flex items-center gap-1 whitespace-nowrap text-xs font-semibold text-forest transition-colors hover:text-forest-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest dark:text-wheat-light dark:hover:text-wheat-soft dark:focus-visible:outline-wheat-light"
+            className="inline-flex flex-wrap items-center gap-1 text-left text-xs font-semibold text-forest transition-colors hover:text-forest-light focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest dark:text-wheat-light dark:hover:text-wheat-soft dark:focus-visible:outline-wheat-light"
           >
             {link.label}
-            <ArrowDownRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowDownRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span className="font-normal text-ink-muted dark:text-ivory-muted">
               ({link.tag})
             </span>

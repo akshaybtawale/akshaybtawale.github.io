@@ -121,7 +121,7 @@ export const profile = {
     researchgate:
       'https://www.researchgate.net/profile/Akshay-Babasaheb-Tawale',
     linkedin: 'https://www.linkedin.com/in/akshay-babasaheb-tawale-728005209',
-    github: 'https://github.com/akshaybtawale?tab=repositories',
+    github: 'https://github.com/akshaybtawale',
   },
   externalLinks: {
     ipk: 'https://www.ipk-gatersleben.de/en/',
@@ -180,7 +180,7 @@ export const projectStories: ProjectStory[] = [
     figureCaption: 'Directional schematic · sequential root-class pacing (°Cd)',
     paperLinks: [
       {
-        label: 'Journal of Experimental Botany · erag652',
+        label: 'J. Exp. Bot. · erag652',
         href: 'https://doi.org/10.1093/jxb/erag652',
         tag: 'Peer-reviewed',
       },
