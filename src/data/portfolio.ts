@@ -151,9 +151,9 @@ export const projectStories: ProjectStory[] = [
     question:
       'How much anatomical variation across wheat nodal roots is true positional patterning versus a byproduct of root thickness?',
     approach:
-      'Stain-free UV autofluorescence microscopy of ~4,200 transverse sections (N1–N4) across 190 wheat genotypes using Rapid Anatomics Tool (RAT), SMA size-correction, and GWAS in GAPIT v3.0 (FarmCPU & MLMM).',
+      'Field and controlled-greenhouse phenotyping paired with stain-free UV autofluorescence microscopy of ~4,200 transverse sections (N1–N4) across 190 wheat genotypes using Rapid Anatomics Tool (RAT), SMA size-correction, mixed-effects models (glmmTMB, lme4, DHARMa, emmeans), and GWAS in GAPIT v3.0 (FarmCPU & MLMM).',
     finding:
-      'Apical whorls (N4) retain smaller stele and metaxylem areas than basal roots (N1) even after controlling for root cross-sectional area, revealing distinct genetic control across whorls for breeding resource-efficient cereals.',
+      'Apical nodes (N4) retain smaller stele and metaxylem areas than basal roots (N1) even after controlling for root cross-sectional area, revealing distinct genetic control across whorls for breeding resource-efficient cereals.',
     figureKind: 'anatomy-allometry',
     figureCaption: 'Directional schematic · basal N1 vs. apical N4 cross-sections',
     paperLinks: [
@@ -173,7 +173,7 @@ export const projectStories: ProjectStory[] = [
     question:
       'How does accumulated temperature coordinate the timing and contribution of distinct root classes with shoot growth in temperate cereals?',
     approach:
-      'Multi-stage field and controlled-environment phenotyping analyzed with thermal-time frameworks and mixed-effects models (glmmTMB, lme4, DHARMa, emmeans).',
+      'Multi-time-point root and shoot phenotyping of wheat, rye, and barley at 18 °C and 26 °C under controlled conditions, analyzed with thermal-time frameworks.',
     finding:
       'Thermal time aligns below- and above-ground developmental pacing across cereal root classes, capturing dynamic shifts in which root classes carry resource uptake as the canopy develops.',
     figureKind: 'thermal-time',
