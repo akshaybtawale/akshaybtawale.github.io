@@ -1,4 +1,5 @@
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowDownRight, ArrowUpRight, Maximize2, X } from 'lucide-react';
 import {
   projectStories,
   type ProjectFigureKind,
@@ -10,39 +11,79 @@ interface ResearchThemesProps {
   onJumpToPublications: (filter: PublicationCategory | 'all') => void;
 }
 
+interface LightboxFigure {
+  url: string;
+  alt: string;
+  caption: string;
+  credit?: string;
+  bg?: 'black' | 'white';
+}
+
 function ProjectFigure({
   kind,
   caption,
   figureUrl,
   figureAlt,
   figureCredit,
+  figureFit = 'cover',
+  figureBg = 'black',
   compact = false,
+  onExpand,
 }: {
   kind: ProjectFigureKind;
   caption: string;
   figureUrl?: string;
   figureAlt?: string;
   figureCredit?: string;
+  figureFit?: 'cover' | 'contain';
+  figureBg?: 'black' | 'white';
   compact?: boolean;
+  onExpand?: (figure: LightboxFigure) => void;
 }) {
   if (figureUrl) {
+    const isContain = figureFit === 'contain';
+    const isWhite = figureBg === 'white';
+    const alt = figureAlt ?? caption;
+
     return (
       <figure className="overflow-hidden rounded-lg border border-linen bg-parchment/60 dark:border-botanical-700 dark:bg-botanical-950/60">
-        <div
-          className={`relative w-full overflow-hidden ${
+        <button
+          type="button"
+          onClick={() =>
+            onExpand?.({
+              url: figureUrl,
+              alt,
+              caption,
+              credit: figureCredit,
+              bg: figureBg,
+            })
+          }
+          className={`group relative block w-full cursor-zoom-in overflow-hidden focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-forest dark:focus-visible:outline-wheat-light ${
             compact ? 'aspect-[16/10]' : 'aspect-[16/9]'
-          }`}
+          } ${isContain ? (isWhite ? 'bg-white p-1.5' : 'bg-black p-1.5') : ''}`}
+          aria-label={`Enlarge figure: ${caption}`}
         >
           <img
             src={figureUrl}
-            alt={figureAlt ?? caption}
+            alt={alt}
             loading="lazy"
-            decoding="async"
             draggable={false}
-            className="h-full w-full object-cover"
+            className={`h-full w-full ${
+              isContain ? 'object-contain' : 'object-cover'
+            }`}
           />
           <div aria-hidden="true" data-image-shield className="absolute inset-0" />
-        </div>
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute right-2 bottom-2 inline-flex h-7 w-7 items-center justify-center rounded-md opacity-0 backdrop-blur-sm transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 ${
+              isWhite
+                ? 'bg-ink/75 text-white'
+                : 'bg-black/65 text-white/90'
+            }`}
+          >
+            <Maximize2 className="h-3.5 w-3.5" />
+          </span>
+        </button>
         <figcaption className="border-t border-linen/70 px-3 py-1.5 font-mono text-[10px] leading-snug text-ink-muted dark:border-botanical-800 dark:text-ivory-muted">
           {caption}
           {figureCredit ? ` · ${figureCredit}` : ''}
@@ -253,6 +294,24 @@ function StoryLinks({
 export function ResearchThemes({ onJumpToPublications }: ResearchThemesProps) {
   const featuredStories = projectStories.filter((s) => s.featured);
   const pastStories = projectStories.filter((s) => !s.featured);
+  const [expandedFigure, setExpandedFigure] = useState<LightboxFigure | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!expandedFigure) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setExpandedFigure(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [expandedFigure]);
 
   return (
     <section
@@ -271,8 +330,7 @@ export function ResearchThemes({ onJumpToPublications }: ResearchThemesProps) {
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-ink-muted dark:text-ivory-muted">
             Key lines of work across wheat root anatomy, developmental timing,
-            and spike genetics. Schematics are directional with exact values
-            omitted.
+            and spike genetics. Schematics are directional.
           </p>
         </div>
 
@@ -297,6 +355,9 @@ export function ResearchThemes({ onJumpToPublications }: ResearchThemesProps) {
                   figureUrl={story.figureUrl}
                   figureAlt={story.figureAlt}
                   figureCredit={story.figureCredit}
+                  figureFit={story.figureFit}
+                  figureBg={story.figureBg}
+                  onExpand={setExpandedFigure}
                 />
               </div>
 
@@ -349,7 +410,10 @@ export function ResearchThemes({ onJumpToPublications }: ResearchThemesProps) {
               figureUrl={story.figureUrl}
               figureAlt={story.figureAlt}
               figureCredit={story.figureCredit}
+              figureFit={story.figureFit}
+              figureBg={story.figureBg}
               compact
+              onExpand={setExpandedFigure}
             />
 
             <div className="min-w-0">
@@ -399,6 +463,64 @@ export function ResearchThemes({ onJumpToPublications }: ResearchThemesProps) {
           </article>
         ))}
       </div>
+
+      {expandedFigure && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={expandedFigure.caption}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm sm:p-8"
+          onClick={() => setExpandedFigure(null)}
+        >
+          <div
+            className={`relative flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden rounded-xl border shadow-2xl ${
+              expandedFigure.bg === 'white'
+                ? 'border-linen bg-white'
+                : 'border-white/15 bg-black'
+            }`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div
+              className={`flex items-center justify-between gap-4 border-b px-4 py-2.5 ${
+                expandedFigure.bg === 'white'
+                  ? 'border-linen bg-parchment/70'
+                  : 'border-white/10'
+              }`}
+            >
+              <p
+                className={`font-mono text-[11px] leading-snug ${
+                  expandedFigure.bg === 'white' ? 'text-ink-muted' : 'text-white/80'
+                }`}
+              >
+                {expandedFigure.caption}
+                {expandedFigure.credit ? ` · ${expandedFigure.credit}` : ''}
+              </p>
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={() => setExpandedFigure(null)}
+                className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-colors focus-visible:outline-2 ${
+                  expandedFigure.bg === 'white'
+                    ? 'text-ink-muted hover:bg-ink/10 hover:text-ink focus-visible:outline-forest'
+                    : 'text-white/80 hover:bg-white/10 hover:text-white focus-visible:outline-wheat-light'
+                }`}
+                aria-label="Close figure preview"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <div className="relative flex min-h-0 flex-1 items-center justify-center p-2 sm:p-4">
+              <img
+                src={expandedFigure.url}
+                alt={expandedFigure.alt}
+                draggable={false}
+                className="max-h-[78vh] w-auto max-w-full object-contain"
+              />
+              <div aria-hidden="true" data-image-shield className="absolute inset-0" />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

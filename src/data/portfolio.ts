@@ -54,6 +54,10 @@ export interface ProjectStory {
   figureUrl?: string;
   figureAlt?: string;
   figureCredit?: string;
+  /** How figureUrl fills its frame ('cover' by default; 'contain' prevents cropping wide diagrams). */
+  figureFit?: 'cover' | 'contain';
+  /** Surface color behind contain-fit figures and lightbox modal. */
+  figureBg?: 'black' | 'white';
   paperLinks: ProjectPaperLink[];
   plateAnchor?: string;
   note?: string;
@@ -155,7 +159,13 @@ export const projectStories: ProjectStory[] = [
     finding:
       'After correcting for root cross-sectional area, roots from apical nodes (N4) had smaller stele and metaxylem areas than basal roots (N1), so root size alone does not explain the differences. GWAS found largely distinct associations for raw and size-corrected traits, varying between nodes and environments.',
     figureKind: 'anatomy-allometry',
-    figureCaption: 'Directional schematic · basal N1 vs. apical N4 cross-sections',
+    figureCaption: 'Graphical abstract · nodal root allometry, tissue trade-offs & GWAS',
+    figureUrl: `${import.meta.env.BASE_URL}assets/aistudio/graph_abstract_e539ccb2.webp`,
+    figureAlt:
+      'Four-panel graphical abstract for nodal root anatomy and allometry across 190 wheat genotypes (field and greenhouse): (1) ontogenetic series N1–N4 showing 4.6x raw root area increase and node-specific vs. shared reference size X0,common = 0.198 mm²; (2) raw vs. size-corrected tissue trade-offs between basal N1 and apical N4; (3) GLMM slopes before and after allometric size correction with key reversals for mCCD (0.137 to -0.007) and SxA (0.039 to -0.341); (4) divergent FarmCPU GWAS loci and GO enrichment between raw and size-corrected traits (χ² P = 0.026).',
+    figureCredit: 'Tawale et al. (2026), bioRxiv · 2026.11.16.766962',
+    figureFit: 'contain',
+    figureBg: 'white',
     paperLinks: [
       {
         label: 'bioRxiv 2026.11.16.766962',
@@ -167,7 +177,7 @@ export const projectStories: ProjectStory[] = [
   },
   {
     id: 'thermal-time-dynamics',
-    statusLabel: 'PhD project · Co-first follow-up',
+    statusLabel: 'PhD project · Second author and co-first author follow-up',
     featured: true,
     title: 'Thermal time & root class dynamics',
     question:
@@ -177,7 +187,13 @@ export const projectStories: ProjectStory[] = [
     finding:
       'Nodal roots emerged in step with leaves when development was measured in thermal time. A new root node appeared about every 146 °C d, close to the 127 °C d between leaves. A submitted follow-up examines how biomass is distributed among plant components over time in the same 18 °C and 26 °C experiment.',
     figureKind: 'thermal-time',
-    figureCaption: 'Directional schematic · sequential root-class pacing (°Cd)',
+    figureCaption: 'Graphical abstract · leaf & nodal root emergence in thermal time',
+    figureUrl: `${import.meta.env.BASE_URL}assets/aistudio/rhizochron_abs_2_2x_e111a81c.webp`,
+    figureAlt:
+      'Graphical abstract showing cereal root architecture (main culm, crown roots, seminal roots, and lateral roots) and thermal time coordination of leaf and nodal root emergence, including wheat node fluorescence and brightfield images (15 mm scale bars), mean offset ΔGDD = 135.6 °C d, phyllochron 126.6 °C d, and rhizochron 146.1 °C d.',
+    figureCredit: 'Schierenbeck et al. (2026), J. Exp. Bot. · erag652',
+    figureFit: 'contain',
+    figureBg: 'black',
     paperLinks: [
       {
         label: 'J. Exp. Bot. · erag652',
