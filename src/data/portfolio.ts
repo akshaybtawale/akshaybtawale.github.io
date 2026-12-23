@@ -175,7 +175,7 @@ export const projectStories: ProjectStory[] = [
     approach:
       'Root and shoot development of wheat, barley and rye tracked over time at mean temperatures of 18 °C and 26 °C in the greenhouse, plus a field trial, analysed in thermal time.',
     finding:
-      'Nodal roots emerged in step with leaves when development was measured in thermal time. A new root node appeared about every 146 °C d, close to the 127 °C d between leaves.',
+      'Nodal roots emerged in step with leaves when development was measured in thermal time. A new root node appeared about every 146 °C d, close to the 127 °C d between leaves. A submitted follow-up examines how biomass is distributed among plant components over time in the same 18 °C and 26 °C experiment.',
     figureKind: 'thermal-time',
     figureCaption: 'Directional schematic · sequential root-class pacing (°Cd)',
     paperLinks: [
@@ -199,7 +199,7 @@ export const projectStories: ProjectStory[] = [
     question:
       'How does an ancestral allele alter durum wheat spike architecture and rachis gene expression across development?',
     approach:
-      'Field phenotyping, stereomicroscopic dissections across four spike stages, custom bulk RNA-seq pipeline on Galaxy, and GO enrichment (clusterProfiler).',
+      'Field phenotyping, stereomicroscopic dissections across four spike stages, and a custom bulk RNA-seq pipeline on Galaxy.',
     finding:
       'Compared spike length and rachis gene expression between lines with contrasting alleles. Both genotype and developmental stage affected the rachis transcriptome. Presented as a poster at Botanik Tagung 2024.',
     figureKind: 'ancestral-spike',
@@ -375,8 +375,8 @@ export const timelineItems: TimelineEntry[] = [
     id: 'inspire',
     date: '2019 – 2024',
     category: 'honors',
-    kindLabel: 'Fellowship',
-    title: 'INSPIRE National Merit Fellowship',
+    kindLabel: 'Scholarship',
+    title: 'INSPIRE Scholarship for Higher Education (SHE)',
     place: 'Dept. of Science & Technology, Government of India',
   },
   {

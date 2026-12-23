@@ -1365,8 +1365,10 @@ export function RootAnatomyPlayground() {
                 </tbody>
               </table>
               <p className="mt-3 text-[11px] leading-relaxed text-ink-muted dark:text-ivory-muted">
-                Trends from the field trial. Outer layers, endodermis and
-                protoxylem are shown for orientation and were not measured.
+                Trends from the field trial. Vessel number is drawn the same at
+                every node and does not represent a measured trend. Outer
+                layers, endodermis and protoxylem are shown for orientation and
+                were not measured.
               </p>
             </div>
 
